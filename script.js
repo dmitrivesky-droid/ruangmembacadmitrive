@@ -19963,7 +19963,7 @@ function openStoryModal(story) {
     modalCover.decode().catch(() => {});
   }
   $("modalTitle").textContent = story.title;
-  if (typeof window.RDSetSelectedStory === "function") window.RDSetSelectedStory(story.id);
+  if (typeof window.RDSetSelectedStory === "function") window.RDSetSelectedStory(story.id, story.title);
 // Tampilkan tombol lanjutkan jika cerita memiliki riwayat
 const savedProgress = getReadingProgress(story.id);
 const continueButton = $("continueReadingBtn");
