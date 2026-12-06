@@ -17515,7 +17515,7 @@ Atau justru mereka harus belajar mengenal satu sama lain sekali lagi?
     `,
     type: "Short Story",
     genre: "PSYCHOLOGICAL DRAMA . SLICE OF LIFE . HEALING",
-    status: "END",
+    status: "ON GOING",
     cover: "assets/cover/tokohutama.jpg",
     description: `
 Tidak semua luka mampu dijelaskan melalui kata-kata. Sebagian tersembunyi di balik diam, sementara sebagian lainnya hidup dalam goresan warna.
