@@ -7052,3 +7052,9 @@ transform: translate(-50%, calc(-50% - 82px)) !important;
         gap: 3px;
     }
 }
+
+/* Pastikan tombol Lanjutkan membaca tetap tersembunyi
+   sampai JavaScript menemukan progres membaca. */
+#continueReadingBtn[hidden] {
+    display: none !important;
+}
