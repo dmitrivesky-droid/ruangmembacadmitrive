@@ -60,6 +60,7 @@
       <header class="topbar">
         <a class="brand" href="#" id="homeBtn">Ruang <b>Dmitrive Sky</b></a>
         <div class="topbar-right">
+          <button class="account-trigger" id="accountButton" type="button" aria-label="Buka akun">Masuk</button>
           <button class="icon-button menu-toggle" id="menuToggle"
             aria-label="Buka menu pengaturan" aria-expanded="false"
             aria-controls="libraryMenu">
@@ -139,6 +140,7 @@
 
 <p id="modalGenre" class="genre-label"></p>
           <p id="modalDescription" class="modal-description"></p>
+          <button id="favoriteStoryBtn" class="favorite-story-button" type="button">☆ Tambahkan ke favorit</button>
           <button id="readNowBtn" class="button button-primary">Baca sekarang <span>→</span></button>
  <button
   id="continueReadingBtn"
@@ -150,6 +152,41 @@
         </div>
       </article>
     </div>
+
+<!-- MODAL AKUN -->
+<div id="accountModal" class="account-modal" aria-hidden="true">
+  <div class="account-backdrop" data-account-close="true"></div>
+  <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button id="accountClose" class="account-close" type="button" aria-label="Tutup">×</button>
+    <div class="account-kicker">RUANG DMITRIVE SKY</div>
+    <h2 id="accountTitle">Selamat datang kembali</h2>
+    <p id="accountSubtitle">Masuk untuk melanjutkan perjalanan membaca dari perangkat mana pun.</p>
+
+    <div id="accountProfile" hidden>
+      <img id="accountAvatar" class="account-avatar" alt="Foto profil" hidden>
+      <strong id="accountDisplayName"></strong>
+      <p id="accountEmail"></p>
+      <div id="accountFavoriteList" class="account-favorite-list" hidden></div>
+      <button id="accountEditProfile" class="account-action" type="button">Ubah nama profil</button>
+      <button id="accountLogout" class="account-action secondary" type="button">Keluar</button>
+    </div>
+
+    <form id="accountForm">
+      <label id="accountNameLabel" for="accountName" hidden>Nama tampilan</label>
+      <input id="accountName" type="text" placeholder="Nama kamu" autocomplete="name">
+      <label for="accountEmailInput">Email</label>
+      <input id="accountEmailInput" type="email" placeholder="nama@email.com" autocomplete="email" required>
+      <label for="accountPassword">Kata sandi</label>
+      <input id="accountPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password" required>
+      <button id="accountSubmit" class="account-action" type="submit">Masuk</button>
+      <button id="accountForgot" class="account-text-action" type="button">Lupa kata sandi?</button>
+    </form>
+
+    <button id="googleAccountButton" class="account-action google-account" type="button">Lanjutkan dengan Google</button>
+    <p id="accountSwitchText" class="account-switch">Belum punya akun? <button id="accountSwitch" type="button">Daftar</button></p>
+    <p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
+  </section>
+</div>
 
 <!-- MODE BACA -->
 <section id="readerPage" class="screen reader-screen">
@@ -223,5 +260,9 @@
   </main>
 
   <script src="script.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-account.js"></script>
 </body>
 </html>
