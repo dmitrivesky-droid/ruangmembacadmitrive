@@ -21982,13 +21982,17 @@ $("fontUp").addEventListener("click", () => {
   );
 });
 
-$("backToLibrary").addEventListener("click", () => {
-  showScreen("libraryPage");
-});
+function returnToLibraryFromReader() {
+  // Kembali ke entri perpustakaan yang sudah ada, jangan membuat entri baru.
+  if (history.state?.[APP_HISTORY_KEY] === "readerPage") {
+    history.back();
+  } else {
+    showScreen("libraryPage", { replaceHistory: true });
+  }
+}
 
-$("exitReader").addEventListener("click", () => {
-  showScreen("libraryPage");
-});
+$("backToLibrary").addEventListener("click", returnToLibraryFromReader);
+$("exitReader").addEventListener("click", returnToLibraryFromReader);
 
 // Navigasi keyboard untuk kenyamanan membaca.
 document.addEventListener("keydown", e => {
