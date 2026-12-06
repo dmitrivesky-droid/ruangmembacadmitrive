@@ -7058,3 +7058,158 @@ transform: translate(-50%, calc(-50% - 82px)) !important;
 #continueReadingBtn[hidden] {
     display: none !important;
 }
+
+/* =========================================
+   TOMBOL AKUN & FAVORIT — FROSTED GLASS
+   Disamakan dengan tampilan tombol Baca sekarang.
+========================================= */
+
+#accountButton,
+#favoriteStoryBtn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #fff4df;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.07) 45%,
+        rgba(190, 155, 105, 0.13)
+    );
+
+    border: 1px solid rgba(255, 239, 207, 0.38);
+    border-radius: 15px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.28),
+        0 4px 0 rgba(190, 157, 111, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.12);
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+    font: inherit;
+    letter-spacing: .04em;
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease,
+        border-color .25s ease;
+}
+
+/* Ukuran tombol Masuk di bagian atas */
+#accountButton {
+    min-height: 38px;
+    padding: 8px 17px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Tombol favorit pada detail cerita */
+#favoriteStoryBtn {
+    min-height: 46px;
+    padding: 11px 22px;
+    margin: 18px 0 10px;
+    font-size: 14px;
+}
+
+/* Kilau kaca */
+#accountButton::before,
+#favoriteStoryBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 10%,
+        rgba(255, 255, 255, .20) 48%,
+        transparent 75%
+    );
+    opacity: .7;
+}
+
+#accountButton::after,
+#favoriteStoryBtn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    pointer-events: none;
+    background: rgba(255, 255, 255, .65);
+    filter: blur(1px);
+}
+
+/* Interaksi sentuh */
+#accountButton:hover,
+#favoriteStoryBtn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .29),
+        rgba(255, 255, 255, .11),
+        rgba(211, 177, 125, .20)
+    );
+    border-color: rgba(255, 239, 207, .65);
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, .32),
+        0 6px 0 rgba(190, 157, 111, .30),
+        inset 0 1px 2px rgba(255, 255, 255, .55);
+}
+
+#accountButton:active,
+#favoriteStoryBtn:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .25),
+        0 1px 0 rgba(190, 157, 111, .25),
+        inset 0 2px 5px rgba(0, 0, 0, .18);
+}
+
+#accountButton:focus-visible,
+#favoriteStoryBtn:focus-visible {
+    outline: 2px solid #e8c995;
+    outline-offset: 4px;
+}
+
+/* Favorit aktif tetap mempertahankan nuansa emas */
+#favoriteStoryBtn[aria-pressed="true"] {
+    border-color: rgba(232, 201, 149, .8);
+    color: #f5d9a9;
+    background: linear-gradient(
+        145deg,
+        rgba(211, 177, 125, .28),
+        rgba(255, 255, 255, .08),
+        rgba(190, 155, 105, .20)
+    );
+}
+
+@media (max-width: 480px) {
+    #favoriteStoryBtn {
+        max-width: 100%;
+        font-size: 12px;
+        padding: 10px 16px;
+    }
+
+    #accountButton {
+        padding: 7px 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #accountButton,
+    #favoriteStoryBtn {
+        transition: none;
+    }
+}
