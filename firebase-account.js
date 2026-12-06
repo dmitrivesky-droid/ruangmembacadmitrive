@@ -14,7 +14,7 @@
   const FAV_KEY = "dmitrive_favorites_v1";
   const PROGRESS_PREFIX = "dmitrive_reading_";
   const $ = function (id) { return document.getElementById(id); };
-  let auth, db, currentUser = null, selectedStoryId = null, mode = "login";
+  let auth, db, currentUser = null, selectedStoryId = null, selectedStoryTitle = "", mode = "login";
 
   function message(text, isError) {
     const el = $("accountMessage");
@@ -71,6 +71,20 @@
     const item = readFavorites()[storyId];
     return !!(item && item.active);
   }
+  function renderFavoriteList() {
+    const host = $("accountFavoriteList");
+    if (!host) return;
+    const items = readFavorites();
+    const active = Object.keys(items).filter(function (id) { return items[id] && items[id].active; });
+    host.innerHTML = active.length
+      ? '<strong>Cerita favorit</strong>' + active.map(function (id) {
+          const title = items[id].title || id;
+          return '<div class="account-favorite-item">★ ' + String(title).replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]; }) + '</div>';
+        }).join("")
+      : '<strong>Cerita favorit</strong><small>Belum ada cerita favorit.</small>';
+    host.hidden = false;
+  }
+
   function updateFavoriteButton() {
     const button = $("favoriteStoryBtn");
     if (!button || !selectedStoryId) return;
@@ -169,6 +183,7 @@
       $("accountTitle").textContent = "Akun kamu";
       $("accountSubtitle").textContent = "Profil Ruang Dmitrive Sky";
       $("accountDisplayName").textContent = user.displayName || "Pembaca";
+      renderFavoriteList();
       $("accountEmail").textContent = user.email || "";
       const avatar = $("accountAvatar");
       if (user.photoURL) {
@@ -274,6 +289,18 @@
         message("Tautan pengaturan ulang kata sandi sudah dikirim ke email.");
       } catch (error) { message(friendlyError(error), true); }
     });
+    $("accountEditProfile").addEventListener("click", async function () {
+      const nextName = window.prompt("Nama tampilan baru:", currentUser && currentUser.displayName || "");
+      if (nextName === null) return;
+      const cleanName = nextName.trim();
+      if (!cleanName) { message("Nama tampilan tidak boleh kosong.", true); return; }
+      try {
+        await currentUser.updateProfile({ displayName: cleanName });
+        await db.collection("users").doc(currentUser.uid).set({ displayName: cleanName, updatedAt: Date.now() }, { merge: true });
+        renderAccount(currentUser);
+        message("Nama profil berhasil diperbarui.");
+      } catch (error) { message(friendlyError(error), true); }
+    });
     $("accountLogout").addEventListener("click", async function () {
       try { await auth.signOut(); closeAccount(); }
       catch (error) { message(friendlyError(error), true); }
@@ -287,7 +314,7 @@
         return;
       }
       const favorites = readFavorites();
-      const next = { active: !(favorites[selectedStoryId] && favorites[selectedStoryId].active), updatedAt: Date.now() };
+      const next = { active: !(favorites[selectedStoryId] && favorites[selectedStoryId].active), title: selectedStoryTitle || selectedStoryId, updatedAt: Date.now() };
       favorites[selectedStoryId] = next;
       writeFavorites(favorites);
       updateFavoriteButton();
@@ -307,8 +334,9 @@
         console.warn("Progres belum tersinkronisasi:", error);
       });
     };
-    window.RDSetSelectedStory = function (storyId) {
+    window.RDSetSelectedStory = function (storyId, storyTitle) {
       selectedStoryId = storyId;
+      selectedStoryTitle = storyTitle || storyId;
       updateFavoriteButton();
     };
     window.RDUpdateFavoriteButton = updateFavoriteButton;
