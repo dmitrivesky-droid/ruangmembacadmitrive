@@ -608,3 +608,8 @@ Dibuat sebagai ruang pribadi untuk menyimpan, memperkenalkan, dan membaca cerita
 ---
 
 *Dokumentasi ini mengikuti struktur dan fitur yang terdapat pada berkas proyek saat dokumentasi dibuat. Jika kode atau struktur folder berubah, perbarui README ini agar tetap sesuai dengan versi website terbaru.*
+
+PENANDA SESUAI FILE TINGGAL UBAH V=
+<link rel="stylesheet" href="style.css?v=20261206-2">
+<script src="script.js?v=20261206-2"></script>
+<script src="firebase-account.js?v=20261206-2"></script>
