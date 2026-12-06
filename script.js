@@ -22960,20 +22960,7 @@ $("welcomePage").addEventListener("click", () => {
   });
 
 });
-// PASTIKAN VIDEO SAMBUTAN SEGERA DIPUTAR
-const welcomeVideo = document.querySelector(
-  "#welcomePage .welcome-characters"
-);
-
-if (welcomeVideo) {
-  welcomeVideo.muted = true;
-  welcomeVideo.autoplay = true;
-  welcomeVideo.playsInline = true;
-  welcomeVideo.preload = "auto";
-
-  welcomeVideo.load();
-
-  welcomeVideo.play().catch(error => {
-    console.log("Video sambutan menunggu browser:", error);
-  });
-}
+// Video sambutan memakai autoplay muted dari elemen HTML.
+// Hindari memanggil load() dan play() lagi saat inisialisasi karena
+// dapat me-reset pemuatan video dan menambah pekerjaan browser.
+// Pemutaran ulang saat kembali ke halaman sambutan ditangani showScreen().
