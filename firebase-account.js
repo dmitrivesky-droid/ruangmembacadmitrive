@@ -225,6 +225,18 @@
   }
 
   async function init() {
+    // Tombol akun tetap dapat membuka modal meskipun Firebase belum termuat.
+    const accountButton = $("accountButton");
+    if (accountButton) {
+      accountButton.addEventListener("click", function () {
+        openAccount();
+        renderAccount(currentUser);
+        if (!window.firebase || !firebase.apps || !firebase.apps.length) {
+          message("Layanan akun belum siap. Periksa koneksi internet lalu muat ulang halaman.", true);
+        }
+      });
+    }
+
     if (!window.firebase || !firebase.initializeApp) {
       message("Firebase SDK tidak berhasil dimuat. Periksa koneksi internet.", true);
       return;
@@ -240,10 +252,6 @@
       return;
     }
 
-    $("accountButton").addEventListener("click", function () {
-      openAccount();
-      renderAccount(currentUser);
-    });
     $("accountClose").addEventListener("click", closeAccount);
     $("accountModal").addEventListener("click", function (event) {
       if (event.target.dataset.accountClose) closeAccount();
