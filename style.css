@@ -7169,3 +7169,16 @@ transform: translate(-50%, calc(-50% - 82px)) !important;
   .account-card h2 { font-size: 27px; }
   .account-trigger { padding: 8px 12px; max-width: 92px; }
 }
+
+.account-favorite-list {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+  padding: 12px;
+  background: #ffffff08;
+  border: 1px solid #ffffff18;
+  border-radius: 9px;
+}
+.account-favorite-list strong { color: var(--gold); font-size: 11px; }
+.account-favorite-list small,.account-favorite-item { color: var(--muted); font-size: 10px; }
+.account-favorite-item { padding: 5px 0; border-bottom: 1px solid #ffffff10; }
