@@ -19366,6 +19366,9 @@ function saveReadingProgress() {
         updatedAt: Date.now()
       })
     );
+    if (typeof window.RDSyncProgress === "function") {
+      window.RDSyncProgress(selectedStory.id, currentPage, Date.now());
+    }
   } catch (error) {
     console.warn("Posisi bacaan tidak dapat disimpan:", error);
   }
@@ -19960,6 +19963,7 @@ function openStoryModal(story) {
     modalCover.decode().catch(() => {});
   }
   $("modalTitle").textContent = story.title;
+  if (typeof window.RDSetSelectedStory === "function") window.RDSetSelectedStory(story.id);
 // Tampilkan tombol lanjutkan jika cerita memiliki riwayat
 const savedProgress = getReadingProgress(story.id);
 const continueButton = $("continueReadingBtn");
@@ -19973,6 +19977,7 @@ $("modalType").textContent = story.type || "";
 
 $("modalGenre").textContent = story.genre || "";
   $("modalDescription").innerHTML = formatText(story.description);
+  if (typeof window.RDUpdateFavoriteButton === "function") window.RDUpdateFavoriteButton();
 
   $("storyModal").classList.add("open");
   $("storyModal").setAttribute("aria-hidden", "false");
