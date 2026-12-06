@@ -1,0 +1,7008 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #e9e4dc;
+  --muted: #a8a7ad;
+  --gold: #c8aa78;
+  --night: #10131d;
+  --panel: #191e2b;
+  --paper: #f1eadc;
+  --paper-ink: #29251f;
+  --reader-size: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--night);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: block;
+}
+
+.welcome-screen {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #30374a 0%,
+    #171d2b 42%,
+    #0c1019 100%
+  );
+  isolation: isolate;
+}
+
+.welcome-glow {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255,255,255,.02) 47%,
+    rgba(255,255,255,.32) 50%,
+    rgba(198,171,125,.12) 52%,
+    transparent 58%
+  );
+  transform: translateX(-65%) rotate(-8deg);
+  animation: cornerShine 2.8s ease-out .2s 1 forwards;
+  pointer-events: none;
+}
+
+@keyframes cornerShine {
+  to {
+    transform: translateX(65%) rotate(-8deg);
+  }
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  width: min(700px, 90vw);
+  padding: 50px 20px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .34em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.welcome-content h1,
+.library-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.welcome-content h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: .95;
+  margin: 22px 0;
+}
+
+.welcome-content h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.welcome-id {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  margin: 26px 0 6px;
+}
+
+.welcome-en {
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.button {
+  border: 0;
+  padding: 14px 23px;
+  letter-spacing: .04em;
+  transition: .25s;
+}
+
+.button-primary {
+  color: #171923;
+  background: linear-gradient(110deg, #ddc79e, #a88755);
+  box-shadow: 0 8px 30px #0005;
+}
+
+.button-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 34px #c8aa7840;
+}
+
+.welcome-content .button {
+  margin-top: 10px;
+}
+
+.button span {
+  margin-left: 18px;
+}
+
+.tiny-note {
+  font-size: 10px;
+  color: #898b96;
+  margin-top: 24px;
+}
+
+/* Sembunyikan tulisan DMITRIVE SKY */
+#welcomePage .welcome-footer {
+    display: none !important;
+}
+
+.library-screen {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #293044,
+    #121722 50%,
+    #0e121b
+  );
+  padding: 0 6vw 30px;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
+
+.brand b {
+  color: var(--gold);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.icon-button {
+  background: #ffffff0b;
+  color: var(--ink);
+  border: 1px solid #ffffff20;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.library-heading {
+  text-align: center;
+  padding: 65px 15px 40px;
+}
+
+.library-heading h2 {
+  font-size: clamp(42px, 7vw, 66px);
+  margin: 8px 0;
+}
+
+.library-heading h2 i {
+  color: var(--gold);
+}
+
+.library-heading > p:last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 205px));
+  justify-content: center;
+  gap: 34px;
+  padding: 10px 0 70px;
+}
+
+/* =================================
+   ANIMASI COVER PERPUSTAKAAN
+================================= */
+
+.story-card {
+  position: relative;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(35px) scale(.94);
+  animation: storyAppear .8s cubic-bezier(.2,.8,.2,1) forwards;
+  transition: transform .35s ease;
+}
+
+/* Kemunculan cover */
+@keyframes storyAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Efek ketika cover disentuh */
+.story-card:hover {
+  transform: translateY(-9px) scale(1.035);
+}
+
+/* Tampilan gambar cover */
+.story-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #d0b78355;
+  box-shadow:
+    0 15px 35px #0008,
+    0 0 0 rgba(200,170,120,0);
+  transition:
+    box-shadow .4s ease,
+    filter .4s ease,
+    transform .4s ease;
+}
+
+/* Cahaya saat cover disentuh */
+.story-card:hover img {
+  box-shadow:
+    0 20px 40px #0009,
+    0 0 15px #c8aa7860,
+    0 0 30px #c8aa7830;
+
+  filter: brightness(1.12);
+  transform: scale(1.015);
+}
+
+/* Judul cerita */
+.story-card strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 13px 0 3px;
+  transition: color .3s ease;
+}
+
+.story-card:hover strong {
+  color: var(--gold);
+}
+
+/* Keterangan genre */
+.story-card small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.story-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #d0b78355;
+  box-shadow: 0 15px 35px #0008;
+}
+
+.story-card strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 13px 0 3px;
+}
+
+.story-card small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.site-footer {
+  text-align: center;
+  border-top: 1px solid #ffffff12;
+  padding: 22px;
+  color: #737987;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+/* =====================================
+   POPUP DETAIL CERITA — PREMIUM GLASS
+===================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+.modal.open {
+    display: grid;
+}
+
+/* Latar belakang gelap */
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 16, .82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Kartu popup */
+.modal-card {
+    position: relative;
+    width: min(780px, 95vw);
+    display: grid;
+    grid-template-columns: minmax(140px, .75fr) 1fr;
+    gap: 32px;
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.025)
+        );
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 25px 90px rgba(0,0,0,.7),
+        inset 0 1px 1px rgba(255,255,255,.15);
+
+    overflow: hidden;
+    animation: popupAppear .65s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Animasi muncul */
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Kilapan dari ujung ke ujung */
+.modal-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.04),
+        rgba(255,255,255,.19),
+        rgba(222,197,151,.12),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: popupShine 2s ease-in-out .2s forwards;
+    pointer-events: none;
+}
+
+@keyframes popupShine {
+    to {
+        left: 150%;
+    }
+}
+
+/* Cover novel */
+.modal-cover-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.modal-cover-wrap img {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+
+    border: 1px solid rgba(211,183,130,.65);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.5),
+        0 0 18px rgba(200,170,120,.15);
+}
+
+/* Informasi cerita */
+.modal-copy {
+    align-self: center;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-copy .eyebrow {
+    font-size: 9px;
+    letter-spacing: .3em;
+}
+
+.modal-copy h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 500;
+    line-height: 1;
+    margin: 15px 0;
+    color: #f1e7d5;
+}
+
+.genre-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.modal-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #d5d3d2;
+    margin: 20px 0;
+    white-space: pre-line;
+}
+
+/* Tombol baca */
+.modal-copy .button {
+    margin-top: 10px;
+    min-width: 180px;
+}
+
+/* Tombol tutup */
+.close-button {
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    z-index: 5;
+    background: none;
+    border: none;
+    color: #e9e4dc;
+    font-size: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close-button:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .modal-card {
+        grid-template-columns: 105px 1fr;
+        gap: 17px;
+        padding: 28px 17px;
+    }
+
+    .modal-cover-wrap img {
+        max-height: 190px;
+    }
+
+    .modal-copy h2 {
+        font-size: 29px;
+    }
+
+    .modal-description {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 12px 0;
+    }
+
+    .modal-copy .button {
+        min-width: auto;
+        padding: 11px 14px;
+        font-size: 10px;
+    }
+}
+
+.reader-screen {
+    background: #10131d;
+    min-height: 100vh;
+}
+
+.reader-toolbar {
+    height: 62px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff16;
+    background: #131925;
+}
+
+.text-button {
+    border: 0;
+    background: none;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.reader-book-title {
+    font: italic 20px 'Cormorant Garamond', serif;
+    color: #ddd;
+}
+
+.reader-tools {
+    display: flex;
+    gap: 7px;
+}
+
+.reader-tools .icon-button {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+}
+
+.book-stage {
+    min-height: calc(100vh - 62px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 14px 18px;
+}
+
+.book-cover {
+    width: min(680px, 92vw);
+    min-height: min(690px, 78vh);
+    padding: 18px;
+    background: linear-gradient(130deg, #594a37, #171b27 42%, #252d3c 70%, #594a37);
+    box-shadow: 12px 18px 35px #0009, inset 0 0 0 2px #c7a66c55;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.cover-frame {
+    border: 1px solid #c6a76b88;
+    outline: 1px solid #c6a76b35;
+    outline-offset: 7px;
+    width: 90%;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.cover-kicker,
+.cover-author {
+    font-size: 9px;
+    letter-spacing: .35em;
+    color: #d3bd91;
+}
+
+.cover-frame h1 {
+    font: 600 clamp(40px, 8vw, 68px)/.95 'Cormorant Garamond', serif;
+    color: #ead9b5;
+    text-shadow: 1px 2px 0 #80653a, 2px 4px 8px #000;
+    max-width: 95%;
+    text-transform: uppercase;
+}
+
+.cover-subtitle {
+    font: italic 17px 'Cormorant Garamond', serif;
+    color: #d0c4ad;
+}
+
+.cover-ornament {
+    font-size: 30px;
+    color: #d2b47d;
+    margin: 22px;
+}
+
+.cover-author {
+    margin-top: 25px;
+}
+
+.cover-start {
+    margin: 30px 0 10px;
+}
+
+.paper-page {
+    width: min(760px, 96vw);
+    height: min(850px, calc(100vh - 155px));
+    min-height: 470px;
+    background: var(--paper);
+    color: var(--paper-ink);
+    box-shadow: 0 15px 40px #0009;
+    position: relative;
+}
+
+.paper-inner {
+    height: 100%;
+    padding: clamp(28px, 6vw, 68px) clamp(25px, 8vw, 90px) 48px;
+    overflow: hidden;
+    position: relative;
+}
+
+.paper-content {
+    font: var(--reader-size)/1.75 'Cormorant Garamond', serif;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    height: 100%;
+    overflow: hidden;
+}
+
+.paper-content h2 {
+    font: bold 25px/1.25 'Cormorant Garamond', serif;
+    margin: 0 0 25px;
+    letter-spacing: .02em;
+}
+
+.paper-content p {
+    margin: 0 0 1em;
+}
+
+.paper-content .center {
+    text-align: center;
+}
+
+.paper-content .character-card {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 18px;
+    margin: 18px 0 28px;
+    align-items: start;
+}
+
+/* Bingkai foto perkenalan tokoh */
+.character-photo-frame {
+    position: relative;
+    isolation: isolate;
+    padding: 4px;
+    border-radius: 4px;
+    background: transparent;
+
+    box-shadow:
+        0 0 7px rgba(255, 43, 155, .35),
+        0 0 15px rgba(32, 223, 255, .25);
+
+    /* Geser sedikit ke kanan tanpa mengubah ukuran */
+    transform: translateX(4px);
+}
+/* Cahaya RGB hanya pada pinggiran bingkai */
+.character-photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from 0deg,
+        #ff2b9b,
+        #8b5cff,
+        #20dfff,
+        #4dff9c,
+        #ffdf4d,
+        #ff2b9b
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: edgeLighting 5s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Animasi perubahan warna bingkai */
+@keyframes edgeLighting {
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* Foto tetap normal, tidak terkena efek RGB */
+.character-photo-frame img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+.character-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+.character-card h3 {
+    font: bold 20px 'Cormorant Garamond', serif;
+    margin: 0 0 5px;
+}
+
+.character-card .nickname {
+    font-style: italic;
+    color: #786b57;
+    margin-bottom: 9px;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font: 12px 'DM Sans', sans-serif;
+    color: #857b6c;
+}
+
+.reader-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    color: #c8b58f;
+    font-size: 11px;
+    padding-top: 15px;
+}
+
+.page-arrow {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid #c8aa7866;
+    background: #ffffff08;
+    color: #e7d5b2;
+    font-size: 24px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .library-screen {
+        padding: 0 20px 25px;
+    }
+
+    .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 17px;
+    }
+
+    .modal-card {
+        grid-template-columns: 105px 1fr;
+        gap: 17px;
+        padding: 25px 17px;
+    }
+
+    .modal-cover-wrap img {
+        max-height: 190px;
+    }
+
+    .modal-copy h2 {
+        font-size: 31px;
+    }
+
+    .modal-description {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    .modal-copy .button {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+
+    .reader-book-title {
+        font-size: 16px;
+    }
+
+    .paper-page {
+        height: calc(100dvh - 150px);
+        min-height: 430px;
+    }
+
+    .paper-inner {
+        padding: 30px 25px 45px;
+    }
+
+    .paper-content .character-card {
+        grid-template-columns: 85px 1fr;
+        gap: 12px;
+    }
+
+    .cover-frame {
+        min-height: 390px;
+    }
+
+    .music-state {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* PERBAIKAN PERPINDAHAN HALAMAN */
+.screen {
+    display: none !important;
+}
+
+.screen.active {
+    display: block !important;
+}
+
+.welcome-screen.active {
+    display: grid !important;
+}
+
+/* =================================
+   EFEK KILAPAN HALAMAN PERPUSTAKAAN
+================================= */
+
+.library-screen {
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Lapisan cahaya */
+.library-screen.shine-in::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: -60%;
+    width: 45%;
+    height: 100vh;
+    z-index: 20;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255,255,255,0.02) 25%,
+        rgba(255,255,255,0.22) 48%,
+        rgba(224,199,151,0.20) 52%,
+        rgba(255,255,255,0.04) 75%,
+        transparent 100%
+    );
+
+    transform: skewX(-18deg);
+    animation: libraryLightSweep 1.8s ease-in-out forwards;
+}
+
+/* Cahaya tambahan yang lembut */
+.library-screen.shine-in::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(225,205,165,0.12),
+        transparent 70%
+    );
+
+    animation: libraryGlowFade 1.8s ease-out forwards;
+}
+
+/* Gerakan cahaya dari kiri ke kanan */
+@keyframes libraryLightSweep {
+    0% {
+        left: -60%;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 130%;
+        opacity: 0;
+    }
+}
+
+/* Cahaya perlahan menghilang */
+@keyframes libraryGlowFade {
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   TAHAP II — FULLSCREEN SLIDE READER
+========================================= */
+
+/* Seluruh layar menjadi area buku */
+.reader-screen {
+    position: fixed !important;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #10131d;
+}
+
+/* Area buku memenuhi layar */
+.book-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Sampul depan fullscreen */
+.book-cover {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 25px;
+    box-sizing: border-box;
+    border-radius: 0;
+    justify-content: center;
+}
+
+/* Sampul tetap proporsional */
+.cover-frame {
+    width: min(85%, 680px);
+    min-height: min(65vh, 560px);
+    box-sizing: border-box;
+}
+
+/* Kertas buku fullscreen */
+.paper-page {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    background: var(--paper);
+}
+
+/* Ruang aman untuk teks */
+.paper-inner {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding:
+        max(75px, env(safe-area-inset-top))
+        clamp(25px, 8vw, 100px)
+        max(85px, env(safe-area-inset-bottom));
+    overflow: hidden;
+}
+
+/* Isi tidak membuat halaman menjadi scroll */
+.paper-content {
+    height: 100%;
+    overflow: hidden !important;
+    box-sizing: border-box;
+}
+
+/* Nomor halaman */
+.page-number {
+    bottom: 48px;
+}
+
+/* Panel kontrol di bagian atas */
+.reader-toolbar {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 60px;
+    height: auto;
+    box-sizing: border-box;
+    padding:
+        max(9px, env(safe-area-inset-top))
+        15px
+        9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(12, 16, 25, .94),
+        rgba(12, 16, 25, .65),
+        transparent
+    );
+
+    border: 0;
+}
+
+/* Judul buku di panel */
+.reader-book-title {
+    font-size: 18px;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tombol kontrol */
+.reader-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.reader-tools .icon-button {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+}
+
+/* Tombol kembali */
+.reader-toolbar .text-button {
+    min-height: 40px;
+    padding: 5px;
+    white-space: nowrap;
+    font-size: 11px;
+}
+/* Panel navigasi bawah */
+.reader-navigation {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 65px;
+    box-sizing: border-box;
+    padding:
+        10px
+        20px
+        max(12px, env(safe-area-inset-bottom));
+
+    background: linear-gradient(
+        0deg,
+        rgba(12, 16, 25, .95),
+        rgba(12, 16, 25, .65),
+        transparent
+    );
+}
+
+/* Panel tersembunyi */
+.reader-toolbar,
+.reader-navigation {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    pointer-events: none;
+    transition:
+        opacity .35s ease,
+        visibility .35s ease,
+        transform .35s ease;
+}
+
+/* Panel muncul setelah layar diketuk */
+.reader-screen.controls-visible .reader-toolbar,
+.reader-screen.controls-visible .reader-navigation {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Animasi perpindahan halaman */
+.paper-page.turn-next .paper-inner {
+    animation: slidePageNext .28s ease;
+}
+
+.paper-page.turn-prev .paper-inner {
+    animation: slidePagePrev .28s ease;
+}
+
+@keyframes slidePageNext {
+    from {
+        opacity: .45;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slidePagePrev {
+    from {
+        opacity: .45;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Geser layar untuk berpindah halaman */
+.book-stage,
+.paper-page,
+.book-cover {
+    touch-action: pan-y;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .reader-toolbar {
+        gap: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .reader-toolbar .text-button {
+        font-size: 10px;
+        max-width: 115px;
+        white-space: normal;
+        text-align: left;
+    }
+
+    .reader-book-title {
+        font-size: 15px;
+    }
+
+    .reader-tools {
+        gap: 3px;
+    }
+
+    .reader-tools .icon-button {
+        width: 32px;
+        height: 35px;
+        font-size: 10px;
+    }
+
+    .paper-inner {
+        padding:
+            max(70px, env(safe-area-inset-top))
+            25px
+            max(80px, env(safe-area-inset-bottom));
+    }
+
+    .cover-frame {
+        min-height: min(65vh, 470px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paper-page.turn-next .paper-inner,
+    .paper-page.turn-prev .paper-inner {
+        animation: none;
+    }
+}
+
+/* PERBAIKAN VISIBILITAS KONTROL BUKU */
+.reader-screen.controls-visible .reader-toolbar,
+.reader-screen.controls-visible .reader-navigation {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Transisi halaman buku */
+#paperContent.page-slide-in {
+    animation: pageSlideIn 0.35s ease-out both;
+    will-change: transform, opacity;
+}
+
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(var(--slide-from, 35px));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Menghormati pengaturan pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+    #paperContent.page-slide-in {
+        animation-duration: 0.01ms;
+    }
+}
+
+/* =========================================
+   PREMIUM HARDCOVER — EMBOSS EDITION
+========================================= */
+
+/* Dasar sampul hardcover */
+.front-cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #30394b 0%,
+            #1b2332 55%,
+            #101522 100%
+        ) !important;
+
+    border-right: 5px solid #8c754d;
+
+    box-shadow:
+        inset 0 0 0 1px #d8bd8055,
+        inset 8px 0 15px #ffffff08,
+        inset -8px 0 15px #0008,
+        5px 0 0 #a58a5b,
+        7px 0 0 #d6c49b,
+        9px 0 0 #746044,
+        11px 0 0 #c1a777,
+        13px 0 0 #302a23,
+        0 20px 60px #000a;
+}
+
+/* Tekstur kulit hardcover */
+.front-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .28;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            #ffffff08 1px,
+            transparent 2px,
+            transparent 5px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            #00000012 1px,
+            transparent 2px,
+            transparent 5px
+        );
+}
+
+/* Garis dekorasi tepi sampul */
+.front-cover::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid #c6a76b55;
+    outline: 1px solid #c6a76b22;
+    outline-offset: 4px;
+    pointer-events: none;
+}
+
+/* Bingkai emas */
+.front-cover .cover-frame {
+    position: relative;
+    z-index: 1;
+    border: 1px solid #d8bb7b99;
+
+    box-shadow:
+        inset 0 0 25px #d8bb7b0c,
+        0 0 15px #0005;
+
+    outline: 1px solid #d8bb7b35;
+    outline-offset: 7px;
+}
+
+/* Judul emboss metalik */
+.front-cover .cover-frame h1 {
+    color: #ead5a5 !important;
+
+    text-shadow:
+        0 -1px 0 #fff7d9,
+        0 1px 0 #a88950,
+        0 2px 0 #80643b,
+        0 3px 0 #57432b,
+        0 5px 8px #000b,
+        0 0 18px #d8b66a22;
+
+    filter: drop-shadow(0 3px 5px #0008);
+}
+
+/* Ornamen emas */
+.front-cover .cover-ornament {
+    color: #e1c58c;
+
+    text-shadow:
+        0 1px 0 #fff4d1,
+        0 2px 0 #947346,
+        0 4px 8px #0009;
+}
+
+/* Identitas penerbit dan penulis */
+.front-cover .cover-kicker,
+.front-cover .cover-author {
+    color: #d5bd8e;
+
+    text-shadow:
+        0 1px 2px #0009;
+}
+
+/* Subjudul */
+.front-cover .cover-subtitle {
+    color: #d8c9a9;
+    text-shadow: 0 2px 4px #0008;
+}
+
+/* Tombol buka buku */
+.front-cover .cover-start {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ketebalan halaman buku */
+#paperPage {
+    position: relative;
+    box-shadow:
+        2px 2px 0 #c9bfa9,
+        4px 4px 0 #eee7d7,
+        6px 6px 0 #b9ad98,
+        8px 8px 0 #e5dccb,
+        10px 10px 0 #a99d88,
+              0 15px 35px rgba(0, 0, 0, .35);
+}
+
+/* Garis tepi halaman */
+#paperPage::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: -8px;
+    bottom: 8px;
+    width: 7px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #f5eddb 0px,
+        #d6cbb5 2px,
+        #f5eddb 4px
+    );
+
+    pointer-events: none;
+}
+
+/* =====================================
+   PREMIUM NOVEL INTERIOR
+===================================== */
+
+#paperPage {
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5 0%,
+            #f7f0df 50%,
+            #fffaf0 100%
+        );
+
+    color: #302b25;
+}
+
+/* Tekstur lembut kertas */
+#paperContent {
+    position: relative;
+    color: #302b25;
+    line-height: 1.85;
+    letter-spacing: .15px;
+}
+
+/* Judul halaman dan judul bab */
+#paperContent h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #725936;
+    font-size: 1.45em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 0 0 25px;
+    text-shadow: 0 1px 0 #ffffff;
+}
+
+/* Isi cerita */
+#paperContent p {
+    text-align: justify;
+    text-indent: 1.5em;
+    margin: 0 0 13px;
+}
+
+/* Judul tokoh */
+#paperContent h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #80633e;
+    letter-spacing: .4px;
+}
+
+/* Penekanan teks */
+#paperContent strong {
+    color: #443522;
+}
+
+#paperContent em {
+    color: #66543e;
+}
+
+/* Tampilan paragraf pertama */
+#paperContent h2 + p {
+    text-indent: 0;
+}
+
+/* Mengurangi efek terlalu padat di layar HP */
+@media (max-width: 600px) {
+    #paperContent {
+        line-height: 1.75;
+        letter-spacing: 0;
+    }
+
+    #paperContent h2 {
+        font-size: 1.25em;
+        margin-bottom: 20px;
+    }
+
+    #paperContent p {
+        margin-bottom: 11px;
+    }
+}
+
+/* =================================
+   PREMIUM BACK COVER
+================================= */
+
+.back-cover-content {
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 28px;
+}
+
+.back-cover-content .publisher {
+    text-align: center;
+    letter-spacing: 7px;
+    margin-bottom: 35px;
+}
+
+.back-cover-content h2 {
+    text-align: center;
+    margin: 0 auto 35px;
+    max-width: 100%;
+}
+
+.back-cover-content .description {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.8;
+    text-indent: 0;
+    word-spacing: normal;
+}
+
+.back-cover-content .description p {
+    text-align: center;
+    text-indent: 0;
+    margin-bottom: 14px;
+}
+
+.back-cover-content .back-ornament {
+    display: block;
+    text-align: center;
+    margin: 65px auto 0;
+}
+    font-size: 28px;
+}
+
+/* Hardcover polos paling belakang */
+#paperContent:has(.hardcover-back) {
+    background: #172131;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hardcover-back {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #263449 0%,
+            #192537 65%,
+            #101927 100%
+        );
+
+    box-shadow:
+        inset 0 0 0 1px #c6a76b55,
+        inset 7px 0 15px #ffffff08,
+        inset -7px 0 15px #0008;
+}
+
+/* =================================
+   PREMIUM BACK COVER
+================================= */
+
+.back-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.back-cover .cover-frame {
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 18px;
+}
+
+.back-cover .cover-kicker {
+    text-align: center;
+    letter-spacing: .4em;
+    margin-bottom: 35px;
+}
+
+.back-cover .cover-frame h1 {
+    width: 100%;
+    text-align: center;
+    margin: 0 0 30px;
+    line-height: 1.35;
+}
+
+.back-cover-description {
+    width: 100%;
+    max-width: 480px;
+
+    text-align: center;
+    line-height: 1.8;
+    word-spacing: normal;
+    text-indent: 0;
+}
+
+.back-cover-description p {
+    text-align: center;
+    text-indent: 0;
+    margin: 0 0 12px;
+}
+
+.back-cover .cover-ornament {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* Sampul belakang memenuhi seluruh area buku */
+.back-cover {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 30px 24px !important;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bingkai emas memenuhi proporsi sampul */
+.back-cover .cover-frame {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   FIX: BACK COVER SAMA DENGAN FRONT COVER
+========================================= */
+
+/* Hilangkan latar ivory dan padding halaman */
+.paper-page.back-cover-active {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+
+    background: #101522 !important;
+
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+/* Hilangkan ruang kosong di dalam kertas */
+.paper-page.back-cover-active .paper-inner {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* Area konten memenuhi layar */
+.paper-page.back-cover-active .paper-content {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    overflow: hidden !important;
+}
+
+/* Latar hardcover belakang */
+.paper-page.back-cover-active .back-cover {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    padding: 25px !important;
+    margin: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+/* Bingkai dibuat sama dengan sampul depan */
+.paper-page.back-cover-active .back-cover .cover-frame {
+    position: relative;
+    z-index: 1;
+
+    width: min(85%, 680px) !important;
+    height: auto !important;
+    min-height: min(65vh, 560px) !important;
+
+    max-width: none !important;
+
+    padding: 30px !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Judul tetap center */
+.paper-page.back-cover-active .back-cover h1 {
+    text-align: center;
+    max-width: 95%;
+    line-height: 1.05;
+}
+
+/* Sinopsis tidak renggang */
+.paper-page.back-cover-active .back-cover-description {
+    width: 90%;
+    max-width: 480px;
+
+    text-align: center !important;
+    line-height: 1.7;
+    word-spacing: normal;
+}
+
+.paper-page.back-cover-active .back-cover-description p {
+    text-align: center !important;
+    text-indent: 0 !important;
+    margin: 0 0 12px;
+}
+
+/* Ornamen */
+.paper-page.back-cover-active .cover-ornament {
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* Penyesuaian HP */
+@media (max-width: 600px) {
+    .paper-page.back-cover-active .back-cover {
+        padding: 25px !important;
+    }
+
+    .paper-page.back-cover-active .back-cover .cover-frame {
+        width: 85% !important;
+        min-height: min(65vh, 470px) !important;
+        padding: 20px !important;
+    }
+
+    .paper-page.back-cover-active .back-cover-description {
+        width: 95%;
+        font-size: 15px;
+    }
+}
+
+/* Judul tetap center */
+.paper-page.back-cover-active .back-cover h1 {
+    text-align: center;
+    max-width: 95%;
+    line-height: 1.05;
+}
+
+/* Sinopsis tidak renggang */
+.paper-page.back-cover-active .back-cover-description {
+    width: 90%;
+    max-width: 480px;
+    text-align: center !important;
+    line-height: 1.7;
+    word-spacing: normal;
+}
+
+.paper-page.back-cover-active .back-cover-description p {
+    text-align: center !important;
+    text-indent: 0 !important;
+    margin: 0 0 12px;
+}
+
+/* Ornamen */
+.paper-page.back-cover-active .cover-ornament {
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* Penyesuaian HP */
+@media (max-width: 600px) {
+    .paper-page.back-cover-active .back-cover {
+        padding: 25px !important;
+    }
+
+    .paper-page.back-cover-active .back-cover .cover-frame {
+        width: 85% !important;
+        min-height: min(65vh, 470px) !important;
+        padding: 20px !important;
+    }
+
+    .paper-page.back-cover-active .back-cover-description {
+        width: 95%;
+        font-size: 15px;
+    }
+}
+
+/* =====================================
+   NIGHT READING MODE
+===================================== */
+
+.reader-screen.night-reading .paper-page {
+    background: #20232b !important;
+    color: #dedbd2 !important;
+    transition: background .4s ease, color .4s ease;
+}
+
+.reader-screen.night-reading .paper-inner {
+    background: #20232b !important;
+}
+
+.reader-screen.night-reading .paper-content {
+    color: #dedbd2 !important;
+    transition: color .4s ease;
+}
+
+.reader-screen.night-reading .paper-content h2 {
+    color: #d5bd91 !important;
+    text-shadow: none !important;
+}
+
+.reader-screen.night-reading .paper-content h3 {
+    color: #d5bd91 !important;
+}
+
+.reader-screen.night-reading .paper-content p {
+    color: #dedbd2;
+}
+
+.reader-screen.night-reading .paper-content strong {
+    color: #f0d7a6;
+}
+
+.reader-screen.night-reading .paper-content em {
+    color: #c9b99d;
+}
+
+.reader-screen.night-reading .paper-content .nickname {
+    color: #b8a98e;
+}
+
+/* Transisi lembut */
+.reader-screen.night-reading .paper-page,
+.reader-screen.night-reading .paper-inner,
+.reader-screen.night-reading .paper-content {
+    transition: background .4s ease, color .4s ease;
+}
+
+/* Semua paragraf dimulai tanpa indentasi */
+#paperContent p {
+    text-indent: 0 !important;
+}
+
+/* KHUSUS HALAMAN DISCLAIMER */
+#paperContent.disclaimer-active {
+    text-align: center !important;
+}
+
+#paperContent.disclaimer-active h2 {
+    text-align: center !important;
+}
+
+#paperContent.disclaimer-active p {
+    text-align: center !important;
+    text-indent: 0 !important;
+}
+
+/* =================================
+   DISCLAIMER FULL-PAGE BORDER
+================================= */
+
+#paperContent.disclaimer-active {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    box-sizing: border-box !important;
+    margin: 0 !important;
+
+    background-image: url("assets/cover/disclaimer-border.jpg");
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    padding: 22% 17% !important;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    text-align: center !important;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+#paperContent.disclaimer-active::-webkit-scrollbar {
+    display: none;
+}
+
+#paperContent.disclaimer-active h2 {
+    text-align: center !important;
+    margin: 0 0 20px !important;
+}
+
+#paperContent.disclaimer-active p {
+    text-align: center !important;
+    text-indent: 0 !important;
+    line-height: 1.7;
+}
+
+/* PENCARIAN NOMOR HALAMAN */
+.reader-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.page-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #d8c39e;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+.page-search input {
+    width: 105px;
+    height: 38px;
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    border: 1px solid #c8aa7866;
+    border-radius: 20px;
+
+    outline: none;
+    background: #ffffff0b;
+    color: #f1e7d5;
+
+    text-align: center;
+    font: inherit;
+}
+
+.page-search input::placeholder {
+    color: #b9aa8e;
+    font-size: 10px;
+}
+
+.page-search input:focus {
+    border-color: #c8aa78;
+    box-shadow: 0 0 12px #c8aa7833;
+}
+
+.page-search input::-webkit-inner-spin-button,
+.page-search input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .reader-navigation {
+        gap: 18px;
+    }
+
+    .page-search input {
+        width: 100px;
+    }
+}
+
+/* =================================
+   ORNAMEN POJOK HALAMAN CHAPTER
+================================= */
+
+.paper-content.chapter-page {
+    position: relative;
+}
+
+.page-corner-ornaments {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    animation: ornamentReveal .9s ease both;
+}
+
+.page-corner-ornaments .corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #a58a60;
+    opacity: .65;
+    font-size: 25px;
+}
+
+/* Posisi keempat sudut */
+.corner.top-left {
+    top: 0;
+    left: 0;
+}
+
+.corner.top-right {
+    top: 0;
+    right: 0;
+}
+
+.corner.bottom-left {
+    bottom: 0;
+    left: 0;
+}
+
+.corner.bottom-right {
+    bottom: 0;
+    right: 0;
+}
+
+/* MOTIF 1 — FLORAL */
+.motif-floral .corner::before {
+    content: "❦";
+}
+
+/* MOTIF 2 — STARS */
+.motif-stars .corner::before {
+    content: "✧";
+}
+
+/* MOTIF 3 — VINTAGE */
+.motif-vintage .corner::before {
+    content: "❋";
+}
+
+/* MOTIF 4 — LEAVES */
+.motif-leaves .corner::before {
+    content: "❧";
+}
+      /* Sudut kanan dibalik */
+.corner.top-right,
+.corner.bottom-right {
+    transform: scaleX(-1);
+}
+
+/* Sudut bawah dibalik secara vertikal */
+.corner.bottom-left,
+.corner.bottom-right {
+    transform: scaleY(-1);
+}
+
+.corner.bottom-right {
+    transform: scale(-1, -1);
+}
+
+/* Animasi kemunculan */
+@keyframes ornamentReveal {
+    from {
+        opacity: 0;
+        transform: scale(.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   DEFAULT VINTAGE PAPER — HALAMAN ISI BUKU
+========================================= */
+
+#paperPage:not(.chapter-opening-active):not(.back-cover-active):not(:has(#paperContent.disclaimer-active)) {
+    background-color: #d9bea0 !important;
+
+    background-image:
+        /* Serat kertas */
+        repeating-linear-gradient(
+            35deg,
+            rgba(115, 83, 54, .035) 0px,
+            transparent 1px,
+            transparent 4px
+        ),
+
+        repeating-linear-gradient(
+            125deg,
+            rgba(255, 247, 224, .12) 0px,
+            transparent 2px,
+            transparent 6px
+        ),
+
+        /* Tekstur kusut dan noda samar */
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255, 246, 222, .35),
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 80% 75%,
+            rgba(115, 77, 45, .13),
+            transparent 60%
+        ),
+
+        /* Warna dasar kertas tua */
+        radial-gradient(
+            ellipse at center,
+            #ead6bb 45%,
+            #d6b997 82%,
+            #a98a68 100%
+        );
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   CHAPTER OPENING — CUSTOM PNG ORNAMENT
+========================================= */
+
+#paperPage.chapter-opening-active {
+    background-color: #ead6bb !important;
+
+    background-image:
+        var(--chapter-ornament-image),
+        linear-gradient(
+            135deg,
+            #fff8e9 0%,
+            #ead6bb 50%,
+            #d6b997 100%
+        ) !important;
+
+    background-size:
+        100% 100%,
+        100% 100% !important;
+
+    background-position: center center !important;
+
+    background-repeat: no-repeat !important;
+}
+
+/* Pastikan lapisan isi tidak menutupi ornamen */
+#paperPage.chapter-opening-active .paper-inner {
+    background: transparent !important;
+}
+
+/* Night mode tetap menampilkan ornamen */
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-inner {
+    background: transparent !important;
+}
+
+/* =========================================
+   SCENE BREAK — ORNAMEN PEMISAH ADEGAN
+   Dipicu oleh tiga kali Enter di naskah.
+========================================= */
+.paper-content .scene-break {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 1.45em 0 1.55em;
+    color: #9a8065;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05em;
+    line-height: 1;
+    letter-spacing: .08em;
+    break-inside: avoid;
+}
+
+.paper-content .scene-break-line {
+    display: block;
+    width: 34px;
+    max-width: 12%;
+    height: 1px;
+    background: currentColor;
+    opacity: .65;
+}
+
+.reader-screen.night-reading .paper-content .scene-break {
+    color: #c4a98a;
+}
+/* =========================================
+   SCENE BREAK — PEMISAH ADEGAN
+========================================= */
+
+.paper-content .scene-break {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    margin: 1.45em 0 1.55em;
+
+    color: #9a8065;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05em;
+    line-height: 1;
+    letter-spacing: .08em;
+
+    break-inside: avoid;
+}
+
+.paper-content .scene-break-line {
+    display: block;
+
+    width: 34px;
+    max-width: 12%;
+    height: 1px;
+
+    background: currentColor;
+    opacity: .65;
+}
+
+/* Mode malam */
+.reader-screen.night-reading
+.paper-content .scene-break {
+    color: #c4a98a;
+}
+/* =========================================
+   NIGHT MODE — CHAPTER OPENING
+   Motif tetap mengikuti masing-masing cerita
+========================================= */
+
+.reader-screen.night-reading
+#paperPage.chapter-opening-active {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: #151515 !important;
+    background-image: none !important;
+}
+
+/* Lapisan khusus gambar motif */
+.reader-screen.night-reading
+#paperPage.chapter-opening-active::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-color: #151515;
+    background-image: var(--chapter-ornament-image);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Mengubah motif terang menjadi monokrom gelap */
+    filter: grayscale(1) invert(1) brightness(.72) contrast(1.08);
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Lapisan tulisan berada di atas motif */
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-inner {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+/* Warna tulisan */
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-content {
+    color: #eee9df !important;
+}
+
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-content p {
+    color: #eee9df !important;
+}
+
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-content h2 {
+    color: #d8c39b !important;
+    text-shadow: none !important;
+}
+
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-content strong {
+    color: #fff0c9 !important;
+}
+
+.reader-screen.night-reading
+#paperPage.chapter-opening-active .paper-content em {
+    color: #d9cbb3 !important;
+}
+/* =========================================
+   DISCLAIMER — WARNA KERTAS PEMBUKA CHAPTER
+========================================= */
+
+#paperPage:has(#paperContent.disclaimer-active) {
+    background-color: #ead6bb !important;
+
+    background-image:
+        linear-gradient(
+            135deg,
+            #fff8e9 0%,
+            #ead6bb 50%,
+            #d6b997 100%
+        ) !important;
+
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+/* =========================================
+   NIGHT MODE — DISCLAIMER
+   Bingkai putih, kertas gelap
+========================================= */
+
+.reader-screen.night-reading
+#paperContent.disclaimer-active {
+    position: absolute !important;
+    isolation: isolate;
+    background: #20232b !important;
+    background-image: none !important;
+    color: #dedbd2 !important;
+}
+
+/* Gambar bingkai dipisahkan dari tulisan */
+.reader-screen.night-reading
+#paperContent.disclaimer-active::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("assets/cover/disclaimer-border.jpg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Bingkai gelap menjadi putih, kertas terang menjadi gelap */
+    filter: invert(1);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Tulisan disclaimer tetap berada di atas gambar */
+.reader-screen.night-reading
+#paperContent.disclaimer-active h2,
+.reader-screen.night-reading
+#paperContent.disclaimer-active p {
+    position: relative;
+    z-index: 1;
+    color: #eeeae3 !important;
+}
+
+/* =========================================
+   NIGHT MODE — TULISAN TEBAL
+   Putih dengan cahaya lembut
+========================================= */
+
+.reader-screen.night-reading
+.paper-content strong {
+    color: #f1eee8 !important;
+    font-weight: 700 !important;
+
+    text-shadow:
+        0 0 2px rgba(255, 255, 255, .35),
+        0 0 7px rgba(255, 255, 255, .16);
+}
+/* =========================================
+   NIGHT MODE — FONT ITALIC
+========================================= */
+
+.reader-screen.night-reading
+.paper-content em,
+.reader-screen.night-reading
+.paper-content i {
+    color: #dedbd2 !important;
+    font-style: italic !important;
+    text-shadow:
+        0 0 2px rgba(255, 255, 255, .22),
+        0 0 5px rgba(255, 255, 255, .10);
+}
+/* =========================================
+   CHARACTER GALLERY
+========================================= */
+
+.character-gallery-title {
+    text-align: center;
+    margin-bottom: 28px !important;
+}
+
+.character-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    justify-content: center;
+    justify-items: center;
+    align-items: start;
+    gap: 24px 18px;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.character-gallery-card {
+    width: 100%;
+    max-width: 180px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.character-gallery-card .character-photo-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 4px;
+    transform: none;
+    overflow: hidden;
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.character-gallery-card .character-photo-frame img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+
+.character-gallery-card:active .character-photo-frame {
+    transform: scale(.96);
+}
+
+.character-gallery-nickname {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 2vw, 18px);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.character-gallery-card:hover .character-gallery-nickname {
+    color: var(--gold);
+}
+
+/* Satu tokoh saja berada di tengah */
+.character-gallery-card:only-child {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   CHARACTER DETAIL POPUP
+========================================= */
+
+.character-detail-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    place-items: center;
+    padding: 18px;
+}
+
+.character-detail-popup.open {
+    display: grid;
+}
+
+.character-popup-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 6, 12, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.character-popup-card {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 94vw);
+    max-height: 88dvh;
+    overflow-y: auto;
+
+    display: grid;
+    grid-template-columns: minmax(140px, .8fr) 1fr;
+    align-items: center;
+    gap: 30px;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(39, 43, 55, .98),
+            rgba(15, 18, 27, .98)
+        );
+
+    border: 1px solid rgba(255, 255, 255, .2);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .7),
+        inset 0 1px 1px rgba(255, 255, 255, .12);
+
+    border-radius: 5px;
+
+    animation: characterPopupIn .55s ease both;
+}
+
+@keyframes characterPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Foto dengan animasi flip */
+.character-popup-photo {
+    position: relative;
+    width: 100%;
+    max-width: 250px;
+    justify-self: center;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.character-popup-photo .character-photo-frame {
+    width: 100%;
+    padding: 5px;
+    transform: none;
+    animation: characterPhotoFlip .85s ease both;
+}
+
+.character-popup-photo .character-photo-frame img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes characterPhotoFlip {
+    0% {
+        opacity: 0;
+        transform: perspective(900px) rotateY(85deg) scale(.9);
+    }
+
+    65% {
+        opacity: 1;
+        transform: perspective(900px) rotateY(-10deg) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(900px) rotateY(0) scale(1);
+    }
+}
+
+/* Kilap diagonal dari sudut ke sudut */
+.character-popup-photo::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -120%;
+    width: 75%;
+    height: 200%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, .08),
+        rgba(255, 255, 255, .55),
+        rgba(255, 255, 255, .12),
+        transparent
+    );
+
+    transform: rotate(20deg);
+    animation: characterShine 1.3s ease .45s forwards;
+    pointer-events: none;
+}
+
+@keyframes characterShine {
+    to {
+        left: 160%;
+    }
+}
+
+/* Informasi tokoh */
+.character-popup-info {
+    color: #eee9df;
+    min-width: 0;
+}
+
+.character-popup-label {
+    color: #c8aa78;
+    font-size: 9px;
+    letter-spacing: .3em;
+}
+
+.character-popup-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    line-height: 1.05;
+    margin: 12px 0 5px;
+    color: #f4eee4;
+    overflow-wrap: anywhere;
+}
+
+.character-popup-nickname {
+    color: #d7c5a5;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.character-popup-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e4e0d9;
+}
+
+.character-popup-description p {
+    margin: 0 0 12px;
+}
+
+/* Tombol tutup */
+.character-popup-close {
+    position: absolute;
+    top: 8px;
+    right: 13px;
+    z-index: 5;
+
+    border: 0;
+    background: transparent;
+    color: #eee9df;
+
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.character-popup-close:hover {
+    color: var(--gold);
+}
+
+/* =========================================
+   MOBILE CHARACTER POPUP
+========================================= */
+
+@media (max-width: 600px) {
+    .character-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .character-gallery-card {
+        max-width: 125px;
+    }
+
+    .character-gallery-card .character-photo-frame {
+        padding: 3px;
+    }
+
+    .character-popup-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 35px 22px 25px;
+        width: min(390px, 94vw);
+        max-height: 85dvh;
+    }
+
+    .character-popup-photo {
+        width: min(48%, 155px);
+    }
+
+    .character-popup-info {
+        text-align: center;
+    }
+
+    .character-popup-info h2 {
+        font-size: 29px;
+    }
+
+    .character-popup-description {
+        font-size: 16px;
+        text-align: left;
+    }
+}
+/* =========================================
+   VIDEO DI HALAMAN PENGENALAN TOKOH
+========================================= */
+
+.character-intro-video {
+    width: min(100%, 520px);
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.character-intro-video video {
+    display: block;
+    width: 100%;
+    max-height: 28vh;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #080808;
+    border-radius: 5px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, .3),
+        0 0 12px rgba(255, 255, 255, .12);
+}
+
+.character-intro-video .video-caption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: .8;
+}
+
+@media (max-width: 600px) {
+    .character-intro-video {
+        margin-bottom: 18px;
+    }
+
+    .character-intro-video video {
+        max-height: 22vh;
+    }
+}
+/* =========================================
+   GALERI TOKOH — ADAPTIF
+   Semua tokoh dalam satu halaman
+========================================= */
+
+.character-gallery-title {
+    text-align: center;
+    font-size: 24px !important;
+    margin: 0 0 14px !important;
+}
+
+.character-gallery {
+    width: 100%;
+    height: calc(100% - 45px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: clamp(5px, 1.2vh, 12px);
+    justify-items: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.character-gallery-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.character-gallery-card .character-photo-frame {
+    width: min(100%, 105px);
+    max-height: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 4px;
+    flex-shrink: 1;
+    transform: none;
+}
+
+.character-gallery-card .character-photo-frame img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+
+.character-gallery-nickname {
+    max-width: 100%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(10px, 1.7vw, 16px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.character-gallery-card:active .character-photo-frame {
+    transform: scale(.96);
+}
+
+.character-gallery-card:hover .character-gallery-nickname {
+    color: var(--gold);
+}
+
+/* Satu tokoh berada di tengah */
+.character-gallery-card:only-child {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    .character-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .character-gallery-card .character-photo-frame {
+        width: min(100%, 90px);
+        padding: 3px;
+    }
+
+    .character-gallery-nickname {
+        font-size: clamp(10px, 3vw, 14px);
+    }
+}
+/* =========================================
+   POP-UP PETUNJUK GALERI TOKOH
+========================================= */
+
+.character-guide-notice {
+    position: absolute;
+    z-index: 15;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: min(88%, 340px);
+    padding: 15px 20px;
+    text-align: center;
+
+    color: #f1e7d5;
+    background: rgba(35, 30, 24, .94);
+    border: 1px solid rgba(200, 170, 120, .65);
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .25),
+        inset 0 0 15px rgba(200, 170, 120, .08);
+
+    animation: guideNoticeIn .45s ease both;
+    pointer-events: none;
+}
+
+.character-guide-notice .guide-notice-icon {
+    display: block;
+    color: #d8b77e;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.character-guide-notice strong {
+    display: block;
+    font: 600 10px 'DM Sans', sans-serif;
+    letter-spacing: .22em;
+    color: #d8b77e;
+}
+
+.character-guide-notice p {
+    font: 16px/1.4 'Cormorant Garamond', serif;
+    margin: 7px 0;
+}
+
+.character-guide-notice small {
+    font: italic 12px 'Cormorant Garamond', serif;
+    color: #c8aa78;
+}
+
+.character-guide-notice.hide {
+    animation: guideNoticeOut .45s ease forwards;
+}
+
+@keyframes guideNoticeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 15px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes guideNoticeOut {
+    to {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+}
+/* =====================================
+   HALAMAN PEMBUKA KERTAS SETIAP CERITA
+===================================== */
+
+#paperContent.story-opening-paper {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background-image: var(--story-paper-image);
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    overflow: hidden !important;
+}
+
+/* =====================================
+   DIGITAL MESSAGE — VERTICAL LAYOUT
+===================================== */
+
+.digital-message {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+
+    padding: 6px 10px !important;
+    margin: 5px 0 !important;
+
+    box-sizing: border-box;
+    border-radius: 7px;
+
+    font-size: 0.92em !important;
+    line-height: 1.35 !important;
+
+    text-align: left !important;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+/* Nama pengirim di baris pertama */
+.digital-message strong {
+    display: block !important;
+    margin: 0 0 3px 0 !important;
+
+    font-weight: 700;
+    white-space: normal;
+}
+
+/* Isi pesan di baris kedua */
+.digital-message-text {
+    display: block !important;
+    font-style: normal !important;
+    font-weight: normal;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* Pesan karakter selain Christian */
+.digital-message:not(.christian-message) {
+    background: rgba(190, 220, 245, 0.58);
+    color: #343b43;
+}
+
+/* Khusus Christian */
+.digital-message.christian-message {
+    background: rgba(195, 195, 195, 0.55);
+    color: #3d3d3d;
+}
+
+/* Komentar tanpa nama */
+.digital-message.digital-comment {
+    display: inline-block !important;
+    padding: 5px 9px !important;
+    background: rgba(190, 220, 245, 0.58);
+    color: #343b43;
+}
+
+.digital-message.digital-comment .digital-message-text {
+    display: block !important;
+}
+
+/* Night mode */
+.reader-screen.night-reading .digital-message {
+    color: #f1eee8 !important;
+    background: rgba(100, 145, 180, 0.35);
+}
+
+.reader-screen.night-reading
+.digital-message.christian-message {
+    background: rgba(145, 145, 145, 0.32);
+}
+/* =====================================
+   FLASHBACK — DIALOG KENANGAN
+===================================== */
+
+.flashback-line {
+    font-style: normal !important;
+    font-weight: normal !important;
+
+    color: rgba(105, 105, 105, 0.78);
+
+    opacity: 0.88;
+    text-shadow: none !important;
+}
+
+/* Flashback dalam Night Mode */
+.reader-screen.night-reading .flashback-line {
+    color: rgba(210, 210, 210, 0.68) !important;
+    opacity: 0.9;
+}
+/* =====================================
+   SAMPUL BELAKANG — FRAME PREMIUM
+===================================== */
+
+/* Halaman belakang */
+.paper-page.back-cover-active {
+    background: #101827 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hilangkan padding kertas */
+.paper-page.back-cover-active .paper-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* Area foto di tengah halaman */
+.paper-page.back-cover-active
+.back-cover-image-container {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* Bingkai luar */
+.back-cover-frame {
+    width: 77%;
+    height: 64%;
+
+    padding: 12px;
+
+    border: 2px solid rgba(190, 164, 112, .55);
+    outline: 1px solid rgba(190, 164, 112, .25);
+    outline-offset: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+/* Foto di dalam bingkai */
+.back-cover-image {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: 2px solid #bda675;
+
+    box-sizing: border-box;
+}
+/* Jarak bingkai luar sampul belakang */
+.back-cover-frame::after {
+    content: "";
+    position: absolute;
+
+    inset: -22px;
+
+    border: 2px solid rgba(190, 164, 112, 0.45);
+
+    pointer-events: none;
+    box-sizing: border-box;
+}
+/* =====================================
+   STORY OPENING — NIGHT MODE IMAGE
+===================================== */
+
+#readerPage.night-reading
+#paperContent.story-opening-paper {
+    background-image: var(--story-paper-night-image) !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+/* ==========================================
+   IDENTITAS VISUAL SAMPUL SETIAP CERITA
+========================================== */
+
+/* ANDAI KAU BUKAN IDOLA */
+.theme-andai {
+    --cover-base: #182333;
+    --cover-accent: #b99caa;
+    --cover-line: rgba(222, 190, 207, .35);
+}
+
+#frontCover.theme-andai {
+    background:
+        radial-gradient(ellipse at 50% 35%,
+            rgba(190, 145, 170, .22),
+            transparent 55%),
+        linear-gradient(145deg,
+            #354054,
+            #182333 55%,
+            #101722);
+}
+
+#frontCover.theme-andai::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--cover-line);
+    pointer-events: none;
+}
+
+.paper-page.back-cover-active.theme-andai {
+    background:
+        radial-gradient(ellipse at center,
+            #354054,
+            #182333 65%,
+            #101722) !important;
+}
+
+
+/* EURIKA: MILIK KITA? */
+.theme-eurika {
+    --cover-base: #34383b;
+    --cover-accent: #b7b9b6;
+    --cover-line: rgba(220, 222, 218, .35);
+}
+
+#frontCover.theme-eurika {
+    background:
+        radial-gradient(ellipse at center,
+            #55595b,
+            #303538 58%,
+            #171c20);
+}
+
+#frontCover.theme-eurika::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid var(--cover-line);
+    pointer-events: none;
+}
+
+.paper-page.back-cover-active.theme-eurika {
+    background:
+        radial-gradient(ellipse at center,
+            #45494b,
+            #292e32 65%,
+            #14191d) !important;
+}
+
+
+/* THE LAST HALLOWEEN */
+.theme-halloween {
+    --cover-base: #17120f;
+    --cover-accent: #b66b32;
+    --cover-line: rgba(190, 105, 43, .48);
+}
+
+#frontCover.theme-halloween {
+    background:
+        radial-gradient(ellipse at 50% 35%,
+            rgba(133, 54, 25, .38),
+            transparent 55%),
+        linear-gradient(145deg,
+            #34221b,
+            #17120f 55%,
+            #090a0d);
+}
+
+#frontCover.theme-halloween::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid var(--cover-line);
+
+    background:
+        radial-gradient(ellipse at 50% 100%,
+            rgba(133, 48, 19, .13),
+            transparent 65%);
+
+    pointer-events: none;
+}
+
+#frontCover.theme-halloween .cover-frame {
+    border-color: rgba(198, 119, 57, .65);
+    outline-color: rgba(198, 119, 57, .25);
+}
+
+#frontCover.theme-halloween .cover-frame h1 {
+    color: #e0b17d;
+    text-shadow:
+        1px 2px 0 #482719,
+        2px 4px 12px #000;
+}
+
+#frontCover.theme-halloween .cover-kicker,
+#frontCover.theme-halloween .cover-author,
+#frontCover.theme-halloween .cover-ornament {
+    color: #c17b43;
+}
+
+.paper-page.back-cover-active.theme-halloween {
+    background:
+        radial-gradient(ellipse at center,
+            #38251c,
+            #19120f 65%,
+            #090a0d) !important;
+}
+
+
+/* DEKAT NAMUN JAUH */
+.theme-dekat {
+    --cover-base: #26313a;
+    --cover-accent: #a9b8c0;
+    --cover-line: rgba(190, 207, 215, .32);
+}
+
+#frontCover.theme-dekat {
+    background:
+        radial-gradient(ellipse at 50% 35%,
+            rgba(143, 172, 190, .2),
+            transparent 58%),
+        linear-gradient(145deg,
+            #394b59,
+            #202c36 60%,
+            #111923);
+}
+
+#frontCover.theme-dekat::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--cover-line);
+    pointer-events: none;
+}
+
+.paper-page.back-cover-active.theme-dekat {
+    background:
+        radial-gradient(ellipse at center,
+            #344653,
+            #202c36 65%,
+            #111923) !important;
+}
+
+
+/* AKU ADALAH TOKOH UTAMA */
+.theme-tokohutama {
+    --cover-base: #282332;
+    --cover-accent: #b9a7d1;
+    --cover-line: rgba(193, 171, 222, .35);
+}
+
+#frontCover.theme-tokohutama {
+    background:
+        radial-gradient(ellipse at 50% 35%,
+            rgba(143, 111, 174, .25),
+            transparent 58%),
+        linear-gradient(145deg,
+            #40344d,
+            #282332 60%,
+            #11111a);
+}
+
+#frontCover.theme-tokohutama::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--cover-line);
+    pointer-events: none;
+}
+
+.paper-page.back-cover-active.theme-tokohutama {
+    background:
+        radial-gradient(ellipse at center,
+            #40344d,
+            #282332 65%,
+            #11111a) !important;
+}
+
+
+/* Pastikan bingkai depan tetap berada di atas corak */
+#frontCover .cover-frame {
+    position: relative;
+    z-index: 1;
+}
+
+#frontCover .cover-start {
+    position: relative;
+    z-index: 2;
+}
+/* PLACEHOLDER SAMPUL CERITA KOSONG */
+.story-placeholder {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background:
+        radial-gradient(ellipse at center, #30394b, #151c29 80%);
+    border: 1px solid #c8aa7866;
+    color: #c8aa78;
+}
+
+.story-placeholder span {
+    font-size: 32px;
+}
+
+.story-placeholder small {
+    letter-spacing: .3em;
+    font-size: 9px;
+}
+/* =========================================
+   TEMA SAMPUL DEPAN — RUANG DMITRIVE SKY
+========================================= */
+
+/* 1. ANDAI KAU BUKAN IDOLA */
+#frontCover.theme-andai {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(62, 75, 103, .45),
+            transparent 68%
+        ),
+        linear-gradient(
+            145deg,
+            #26334b,
+            #111a2a 55%,
+            #0b1220
+        ) !important;
+}
+
+/* 2. EURIKA: MILIK KITA? */
+#frontCover.theme-eurika {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(119, 132, 148, .38),
+            transparent 68%
+        ),
+        linear-gradient(
+            145deg,
+            #414b59,
+            #252f3d 55%,
+            #141c28
+        ) !important;
+}
+
+#frontCover.theme-eurika .cover-frame {
+    border-color: #b9c3ce;
+    outline-color: rgba(185, 195, 206, .35);
+}
+
+#frontCover.theme-eurika .cover-kicker,
+#frontCover.theme-eurika .cover-author,
+#frontCover.theme-eurika .cover-ornament {
+    color: #c3ccd5;
+}
+
+#frontCover.theme-eurika .cover-frame h1 {
+    color: #e1e5e9;
+    text-shadow: 1px 2px 0 #687481, 2px 4px 8px #000;
+}
+
+#frontCover.theme-eurika .cover-subtitle {
+    color: #cbd1d8;
+}
+
+/* =========================================
+   THE LAST HALLOWEN
+   GOTHIC • MYSTERIOUS • DARK
+========================================= */
+
+#frontCover.theme-halloween {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12, 9, 16, .12),
+            rgba(12, 9, 16, .30)
+        ),
+        url("assets/cover/halloween-background.png")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Kelelawar */
+#frontCover.theme-halloween::before {
+    content: "🦇";
+    position: absolute;
+    top: 7%;
+    right: 10%;
+    z-index: 2;
+    font-size: 36px;
+    opacity: .8;
+    filter: drop-shadow(0 0 9px #a66a43);
+    pointer-events: none;
+}
+
+/* Sarang laba-laba */
+#frontCover.theme-halloween::after {
+    content: "🕸";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    font-size: 75px;
+    color: #d5c5d9;
+    opacity: .35;
+    pointer-events: none;
+}
+
+/* Bingkai tembaga tua */
+#frontCover.theme-halloween .cover-frame {
+    position: relative;
+    z-index: 1;
+
+    border-color: rgba(183, 130, 83, .85);
+    outline-color: rgba(183, 130, 83, .35);
+
+    box-shadow:
+        inset 0 0 25px rgba(180, 105, 48, .08),
+        0 0 22px rgba(0, 0, 0, .45);
+}
+
+/* Judul */
+#frontCover.theme-halloween .cover-frame h1 {
+    color: #ead2b5 !important;
+    text-shadow:
+        0 1px 0 #fff0d8,
+        0 3px 0 #765039,
+        0 5px 12px #000;
+}
+
+/* Tulisan pendukung */
+#frontCover.theme-halloween .cover-kicker,
+#frontCover.theme-halloween .cover-author {
+    color: #c9a17d;
+}
+
+#frontCover.theme-halloween .cover-subtitle {
+    color: #d4b9a2;
+}
+
+/* Ornamen */
+#frontCover.theme-halloween .cover-ornament {
+    color: #d18a4c;
+    text-shadow:
+        0 0 10px rgba(218, 120, 48, .4),
+        0 2px 5px #000;
+}
+
+/* 4. DEKAT NAMUN JAUH */
+#frontCover.theme-dekat {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(92, 126, 145, .38),
+            transparent 68%
+        ),
+        linear-gradient(
+            145deg,
+            #304555,
+            #1b2c3a 55%,
+            #101a25
+        ) !important;
+}
+
+#frontCover.theme-dekat .cover-frame {
+    border-color: #a9c1ca;
+    outline-color: rgba(169, 193, 202, .35);
+}
+
+#frontCover.theme-dekat .cover-kicker,
+#frontCover.theme-dekat .cover-author,
+#frontCover.theme-dekat .cover-ornament {
+    color: #b9d0d6;
+}
+
+#frontCover.theme-dekat .cover-frame h1 {
+    color: #e0ebec;
+    text-shadow: 1px 2px 0 #536f7c, 2px 4px 8px #000;
+}
+
+#frontCover.theme-dekat .cover-subtitle {
+    color: #c5d5d8;
+}
+
+/* 5. AKU ADALAH TOKOH UTAMA */
+#frontCover.theme-tokohutama {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(105, 78, 139, .4),
+            transparent 68%
+        ),
+        linear-gradient(
+            145deg,
+            #392f4b,
+            #211b32 55%,
+            #110f1d
+        ) !important;
+}
+
+#frontCover.theme-tokohutama .cover-frame {
+    border-color: #b9a4d1;
+    outline-color: rgba(185, 164, 209, .35);
+}
+
+#frontCover.theme-tokohutama .cover-kicker,
+#frontCover.theme-tokohutama .cover-author,
+#frontCover.theme-tokohutama .cover-ornament {
+    color: #c7b3df;
+}
+
+#frontCover.theme-tokohutama .cover-frame h1 {
+    color: #e6d9f0;
+    text-shadow: 1px 2px 0 #68547d, 2px 4px 8px #000;
+}
+
+#frontCover.theme-tokohutama .cover-subtitle {
+    color: #d3c6df;
+}
+/* =========================================
+   TEMA SAMPUL BELAKANG
+========================================= */
+
+.paper-page.back-cover-active.theme-andai {
+    background:
+        radial-gradient(ellipse at center, #26364e, #101827 80%) !important;
+}
+
+.paper-page.back-cover-active.theme-eurika {
+    background:
+        radial-gradient(ellipse at center, #46515f, #192330 80%) !important;
+}
+
+.paper-page.back-cover-active.theme-halloween {
+    background:
+        radial-gradient(ellipse at center, #503829, #171114 80%) !important;
+}
+
+.paper-page.back-cover-active.theme-dekat {
+    background:
+        radial-gradient(ellipse at center, #354d5d, #14212c 80%) !important;
+}
+
+.paper-page.back-cover-active.theme-tokohutama {
+    background:
+        radial-gradient(ellipse at center, #463653, #171321 80%) !important;
+}
+/* =========================================
+   TEMA SAMPUL CERITA
+   ========================================= */
+
+/* =========================================
+   ANDAI KAU BUKAN IDOLA
+   CINEMATIC IDOL CONCERT COVER
+========================================= */
+
+#frontCover.theme-andai {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12, 8, 24, .08),
+            rgba(12, 8, 24, .04)
+        ),
+        url("assets/cover/andai-background.png")
+        center center / cover no-repeat !important;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Pertahankan tekstur hardcover dan bingkai utama */
+#frontCover.theme-andai.front-cover::before {
+    opacity: .10;
+}
+
+/* Bingkai emas tetap diam */
+#frontCover.theme-andai.front-cover::after {
+    border-color: rgba(220, 190, 125, .55);
+}
+
+/* Bingkai tulisan tetap elegan */
+#frontCover.theme-andai .cover-frame {
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+    border-color: rgba(220, 190, 125, .72);
+    box-shadow:
+        inset 0 0 25px rgba(216, 183, 106, .06),
+        0 0 15px rgba(0, 0, 0, .25);
+}
+
+/* Hapus lightstick CSS lama.
+   Lightstick sekarang berasal dari ilustrasi latar. */
+#frontCover.theme-andai .cover-frame::before,
+#frontCover.theme-andai .cover-frame::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Judul emboss emas */
+#frontCover.theme-andai .cover-frame h1 {
+    color: #f0d9a5 !important;
+    text-shadow:
+        0 -1px 0 #fff4d4,
+        0 1px 0 #b18b4e,
+        0 3px 0 #70532e,
+        0 5px 9px rgba(0, 0, 0, .85),
+        0 0 18px rgba(255, 220, 155, .18);
+}
+
+/* Tulisan penulis */
+#frontCover.theme-andai .cover-kicker,
+#frontCover.theme-andai .cover-author {
+    color: #e2c995;
+}
+
+/* Subjudul */
+#frontCover.theme-andai .cover-subtitle {
+    color: #ead8bd;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .8);
+}
+
+/* Ornamen emas */
+#frontCover.theme-andai .cover-ornament {
+    color: #f1d394;
+    text-shadow:
+        0 0 8px rgba(255, 220, 155, .45),
+        0 2px 5px #000;
+}
+
+
+/* =========================================
+   EURIKA: MILIK KITA?
+   CINEMATIC SAD & ANGST COVER
+========================================= */
+
+#frontCover.theme-eurika {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12, 19, 30, .12),
+            rgba(12, 19, 30, .24)
+        ),
+        url("assets/cover/eurika-background.png")
+        center center / 100% 100% no-repeat !important;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bingkai silver */
+#frontCover.theme-eurika .cover-frame {
+    border-color: rgba(190, 204, 220, .72);
+    outline-color: rgba(190, 204, 220, .3);
+
+    box-shadow:
+        inset 0 0 25px rgba(190, 204, 220, .05),
+        0 0 18px rgba(150, 175, 205, .12);
+}
+
+/* Judul silver */
+#frontCover.theme-eurika .cover-frame h1 {
+    color: #e0e6ed !important;
+
+    text-shadow:
+        0 -1px 0 #ffffff,
+        0 1px 0 #9ba8b8,
+        0 3px 0 #657386,
+        0 5px 10px rgba(0, 0, 0, .8);
+}
+
+/* Tulisan pendukung */
+#frontCover.theme-eurika .cover-kicker,
+#frontCover.theme-eurika .cover-author {
+    color: #c0ccda;
+}
+
+#frontCover.theme-eurika .cover-subtitle {
+    color: #d0d7e0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .8);
+}
+
+/* Ornamen */
+#frontCover.theme-eurika .cover-ornament {
+    color: #d2dce8;
+    text-shadow: 0 0 10px rgba(210, 220, 235, .35);
+}
+
+
+
+
+/* 4. DEKAT NAMUN JAUH
+   Gersang, berdebu, dan terasa jauh
+*/
+
+#frontCover.theme-dekat {
+    background:
+        radial-gradient(ellipse at 50% 100%, #b18b6244, transparent 50%),
+        radial-gradient(ellipse at 10% 15%, #c6a78322, transparent 40%),
+        linear-gradient(155deg, #252321, #514638 55%, #211f1d) !important;
+}
+
+#frontCover.theme-dekat .cover-frame {
+    border-color: #b9a58a77;
+    box-shadow: 0 0 20px #d1b58b11;
+}
+
+#frontCover.theme-dekat .cover-frame h1 {
+    color: #e0d0b8;
+    text-shadow: 0 3px 12px #17120e;
+}
+
+#frontCover.theme-dekat .cover-kicker,
+#frontCover.theme-dekat .cover-author,
+#frontCover.theme-dekat .cover-ornament {
+    color: #c1a98a;
+}
+
+#frontCover.theme-dekat .cover-subtitle {
+    color: #c9bba7;
+}
+
+
+/* 5. AKU ADALAH TOKOH UTAMA...
+   Abu-abu, silver, sedikit cahaya
+*/
+
+#frontCover.theme-tokohutama {
+    background:
+        radial-gradient(ellipse at 50% 20%, #ffffff30, transparent 35%),
+        radial-gradient(ellipse at 85% 85%, #c8d0d922, transparent 35%),
+        linear-gradient(145deg, #171a20, #454b55 50%, #171a20) !important;
+}
+
+#frontCover.theme-tokohutama .cover-frame {
+    border-color: #c6ccd6aa;
+    box-shadow: 0 0 25px #dce4f022;
+}
+
+#frontCover.theme-tokohutama .cover-frame h1 {
+    color: #e5e8ed;
+    text-shadow: 0 2px 14px #dce4f044;
+}
+
+#frontCover.theme-tokohutama .cover-kicker,
+#frontCover.theme-tokohutama .cover-author,
+#frontCover.theme-tokohutama .cover-ornament {
+    color: #c3cbd5;
+}
+
+#frontCover.theme-tokohutama .cover-subtitle {
+    color: #d0d5dc;
+}
+/* ANDAI — FIX BACKGROUND AGAR LIGHTSTICK UTUH */
+
+#frontCover.theme-andai {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+/* =========================================
+   ANDAI — BACK COVER CONCERT THEME
+========================================= */
+
+.paper-page.back-cover-active.theme-andai {
+    background:
+        linear-gradient(
+            rgba(13, 9, 25, .28),
+            rgba(13, 9, 25, .38)
+        ),
+        url("assets/cover/andai-background.png")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Foto tetap menjadi fokus */
+.paper-page.back-cover-active.theme-andai
+.back-cover-frame {
+    position: relative;
+    z-index: 2;
+
+    border-color: rgba(220, 190, 125, .8);
+
+    outline-color: rgba(220, 190, 125, .4);
+
+    box-shadow:
+        0 0 18px rgba(190, 145, 255, .15),
+        0 0 30px rgba(0, 0, 0, .4);
+}
+
+/* Bingkai foto emas */
+.paper-page.back-cover-active.theme-andai
+.back-cover-image {
+    border-color: #d8bd80;
+    box-shadow: 0 0 12px rgba(220, 190, 125, .2);
+}
+/* =========================================
+   EURIKA — BACK COVER
+   COLD • SAD • ANGST
+========================================= */
+
+.paper-page.back-cover-active.theme-eurika {
+    background:
+        linear-gradient(
+            rgba(12, 19, 30, .32),
+            rgba(12, 19, 30, .48)
+        ),
+        url("assets/cover/eurika-background.png")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Bingkai foto silver */
+.paper-page.back-cover-active.theme-eurika
+.back-cover-frame {
+    position: relative;
+    z-index: 2;
+
+    border-color: rgba(195, 207, 222, .78);
+    outline-color: rgba(195, 207, 222, .38);
+
+    box-shadow:
+        0 0 16px rgba(174, 194, 218, .14),
+        0 0 30px rgba(0, 0, 0, .4);
+}
+
+/* Garis bingkai tambahan */
+.paper-page.back-cover-active.theme-eurika
+.back-cover-frame::after {
+    border-color: rgba(195, 207, 222, .38);
+}
+
+/* Foto tetap tajam dan jelas */
+.paper-page.back-cover-active.theme-eurika
+.back-cover-image {
+    border-color: #b9c6d5;
+    box-shadow:
+        0 0 10px rgba(190, 207, 228, .18);
+}
+/* =========================================
+   EURIKA — SOFT PHOTO EDGES
+========================================= */
+
+.paper-page.back-cover-active.theme-eurika
+.back-cover-image {
+    border: none !important;
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 12px rgba(174, 194, 218, .16),
+        0 0 24px rgba(90, 120, 155, .12);
+
+    outline: 1px solid rgba(210, 220, 235, .12);
+}
+
+/* Transisi lembut di bagian atas dan bawah */
+.paper-page.back-cover-active.theme-eurika
+.back-cover-frame {
+    box-shadow:
+        0 0 18px rgba(174, 194, 218, .12),
+        0 0 35px rgba(0, 0, 0, .28);
+}
+/* =====================================
+   HALLOWEEN — CLEAN COVER
+===================================== */
+
+/* Hilangkan ornamen kelelawar tambahan */
+#frontCover.theme-halloween::before {
+    content: none !important;
+}
+
+/* Hilangkan ornamen jaring tambahan */
+#frontCover.theme-halloween::after {
+    content: none !important;
+}
+
+/* Hilangkan bintang emas di tengah */
+#frontCover.theme-halloween .cover-ornament {
+    display: none !important;
+}
+/* =========================================
+   BACK COVER — THE LAST HALLOWEEN
+   Gothic Victorian Edition
+========================================= */
+
+.paper-page.back-cover-active.theme-halloween {
+    background:
+        linear-gradient(
+            rgba(8, 7, 13, 0.18),
+            rgba(8, 7, 13, 0.28)
+        ),
+        url("assets/cover/halloween-background.png")
+        center center / 100% 100% no-repeat !important;
+
+    background-color: #0b0910 !important;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Bingkai utama */
+
+.paper-page.back-cover-active.theme-halloween
+.back-cover-frame {
+    position: relative;
+
+    border: 1px solid rgba(184, 139, 99, 0.48);
+
+    box-shadow:
+        0 0 12px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(128, 72, 42, 0.12);
+
+    background: rgba(10, 8, 13, 0.08);
+}
+
+/* Bingkai dekoratif bagian dalam */
+
+.paper-page.back-cover-active.theme-halloween
+.back-cover-frame::after {
+    content: "";
+    position: absolute;
+
+    inset: 12px;
+
+    border: 1px solid rgba(202, 164, 125, 0.28);
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Foto sampul depan tetap dipertahankan */
+
+.paper-page.back-cover-active.theme-halloween
+.back-cover-image {
+    border: none !important;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 12px rgba(0, 0, 0, 0.35),
+        0 0 24px rgba(120, 72, 45, 0.16);
+
+    outline: 1px solid rgba(202, 164, 125, 0.20);
+}
+
+/* Warna ornamen dan garis */
+
+.paper-page.back-cover-active.theme-halloween
+.back-cover-frame,
+.paper-page.back-cover-active.theme-halloween
+.back-cover-frame::before {
+    border-color: rgba(190, 145, 105, 0.48);
+}
+
+/* Nuansa gelap Gothic */
+
+.paper-page.back-cover-active.theme-halloween::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 45%,
+            rgba(0, 0, 0, 0.24) 100%
+        );
+
+    pointer-events: none;
+    z-index: 0;
+}
+/* =========================================
+   DEKAT NAMUN JAUH
+   COMIC / MANGA EDITION
+========================================= */
+
+/* SAMPUL DEPAN */
+#frontCover.theme-dekat {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 65%,
+            rgba(20, 16, 13, .35)
+        ),
+        url("assets/cover/dekat.jpg")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Hilangkan bingkai teks lama */
+#frontCover.theme-dekat .cover-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    display: block;
+}
+
+/* Judul tetap menyatu dengan ilustrasi,
+   tetapi subtitle diambil dari STORY_DATA */
+
+#frontCover.theme-dekat .cover-kicker,
+#frontCover.theme-dekat .cover-frame h1,
+#frontCover.theme-dekat .cover-author,
+#frontCover.theme-dekat .cover-ornament {
+    display: none !important;
+}
+
+/* Subtitle dinamis */
+#frontCover.theme-dekat .cover-subtitle {
+    display: block !important;
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 75%;
+    margin: 0;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 3.5vw, 22px);
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+
+    color: #ead8bd;
+    text-shadow: 0 2px 6px #000;
+    z-index: 3;
+}
+
+/* Tombol buka buku */
+#frontCover.theme-dekat .cover-start {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    margin: 0;
+}
+
+#frontCover.theme-dekat .cover-start .button {
+    background: linear-gradient(
+        110deg,
+        #ead8b8,
+        #b99d78
+    );
+    color: #29231d;
+    border: 1px solid #e4d0ad;
+    box-shadow: 0 5px 20px #0008;
+}
+
+
+/* =========================================
+   SAMPUL BELAKANG
+   BACKGROUND SAMA + FOTO TETAP ADA
+========================================= */
+
+.paper-page.back-cover-active.theme-dekat {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(25, 20, 17, .30),
+            rgba(25, 20, 17, .45)
+        ),
+        url("assets/cover/dekat.jpg")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Bingkai foto */
+.paper-page.back-cover-active.theme-dekat
+.back-cover-frame {
+    position: relative;
+    z-index: 2;
+
+    border: 2px solid rgba(205, 183, 151, .65);
+
+    outline: 1px solid rgba(205, 183, 151, .3);
+    outline-offset: 6px;
+
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, .4),
+        0 0 25px rgba(205, 183, 151, .12);
+}
+
+/* Foto jangan dihilangkan */
+.paper-page.back-cover-active.theme-dekat
+.back-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: none;
+    border-radius: 5px;
+
+    box-shadow: 0 5px 20px #0007;
+}
+
+/* Lapisan gelap lembut */
+.paper-page.back-cover-active.theme-dekat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0, 0, 0, .25) 100%
+    );
+
+    pointer-events: none;
+    z-index: 1;
+}
+/* =========================================
+   AKU ADALAH TOKOH UTAMA
+   COMIC / MANGA EDITION
+========================================= */
+
+/* SAMPUL DEPAN */
+#frontCover.theme-tokohutama {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(25, 28, 38, .04),
+            rgba(25, 28, 38, .04)
+        ),
+        url("assets/cover/tokohutama-background.png")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Hilangkan dekorasi CSS lama */
+#frontCover.theme-tokohutama::before,
+#frontCover.theme-tokohutama::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Hilangkan bingkai dan tulisan lama */
+#frontCover.theme-tokohutama .cover-frame {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    background: transparent !important;
+    pointer-events: none;
+}
+
+/* Tulisan sudah menyatu dengan ilustrasi */
+#frontCover.theme-tokohutama .cover-kicker,
+#frontCover.theme-tokohutama .cover-frame h1,
+#frontCover.theme-tokohutama .cover-subtitle,
+#frontCover.theme-tokohutama .cover-author,
+#frontCover.theme-tokohutama .cover-ornament {
+    display: none !important;
+}
+
+/* Tombol mulai tetap bisa digunakan */
+#frontCover.theme-tokohutama .cover-start {
+    position: absolute;
+    left: 50%;
+    bottom: 5%;
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    pointer-events: auto;
+
+    color: #f2e5d3;
+    background: rgba(37, 38, 48, .78);
+
+    border: 1px solid rgba(220, 195, 160, .7);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, .35),
+        0 0 12px rgba(220, 195, 160, .12);
+}
+
+/* HOVER DAN TAP */
+#frontCover.theme-tokohutama .cover-start:hover {
+    background: rgba(65, 59, 69, .95);
+    border-color: #e4c9a5;
+}
+
+
+/* =========================================
+   SAMPUL BELAKANG
+   COMIC EDITION
+========================================= */
+
+.paper-page.back-cover-active.theme-tokohutama {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(24, 27, 36, .42),
+            rgba(24, 27, 36, .58)
+        ),
+        url("assets/cover/tokohutama-background.png")
+        center center / 100% 100% no-repeat !important;
+}
+
+/* Bingkai champagne */
+.paper-page.back-cover-active.theme-tokohutama
+.back-cover-frame {
+    position: relative;
+    z-index: 2;
+
+    border: 1px solid rgba(221, 198, 169, .72);
+
+    outline: 1px solid rgba(221, 198, 169, .22);
+
+    box-shadow:
+        0 0 18px rgba(0, 0, 0, .35),
+        0 0 22px rgba(221, 198, 169, .10);
+}
+
+/* Foto belakang */
+.paper-page.back-cover-active.theme-tokohutama
+.back-cover-image {
+    border: none !important;
+
+    box-shadow:
+        0 0 15px rgba(0, 0, 0, .35);
+
+    outline: 1px solid rgba(221, 198, 169, .25);
+}
+/* =========================================
+   VIDEO PERKENALAN — FULLSCREEN
+========================================= */
+
+.intro-video-wrapper {
+    position: relative;
+    width: 100%;
+    background: #080808;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.character-intro-video .intro-video-player {
+    width: 100%;
+    max-height: 28vh;
+    display: block;
+    object-fit: contain;
+    background: #080808;
+}
+
+/* Tombol fullscreen */
+.intro-video-fullscreen {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    z-index: 5;
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    color: white;
+    background: rgba(0, 0, 0, .65);
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 7px;
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.intro-video-fullscreen:active {
+    transform: scale(.92);
+}
+
+/* Tampilan saat fullscreen */
+.intro-video-wrapper:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    background: #000;
+}
+
+.intro-video-wrapper:fullscreen .intro-video-player {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* Hilangkan caption saat fullscreen */
+.intro-video-wrapper:fullscreen
+.intro-video-fullscreen {
+    opacity: .35;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .character-intro-video .intro-video-player {
+        max-height: 28vh;
+    }
+}
+
+/* PERBAIKAN KLIK TOMBOL FULLSCREEN VIDEO */
+
+.intro-video-wrapper {
+    position: relative;
+    isolation: isolate;
+}
+
+.intro-video-fullscreen {
+    position: absolute !important;
+    z-index: 9999 !important;
+    right: 10px;
+    bottom: 10px;
+
+    pointer-events: auto !important;
+    touch-action: manipulation;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: white;
+    background: rgba(0, 0, 0, .75);
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 8px;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* =========================================
+   FROSTED GLASS 3D — TIGA TOMBOL UTAMA
+========================================= */
+
+#enterLibraryBtn,
+#readNowBtn,
+#openBookBtn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: #fff4df;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.07) 45%,
+      rgba(190, 155, 105, 0.13)
+    );
+
+  border: 1px solid rgba(255, 239, 207, 0.38);
+  border-radius: 15px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    0 4px 0 rgba(190, 157, 111, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.12);
+
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Pantulan cahaya kaca */
+#enterLibraryBtn::before,
+#readNowBtn::before,
+#openBookBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 10%,
+      rgba(255, 255, 255, 0.20) 48%,
+      transparent 75%
+    );
+
+  opacity: 0.7;
+}
+
+/* Lapisan kilau bagian atas */
+#enterLibraryBtn::after,
+#readNowBtn::after,
+#openBookBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  pointer-events: none;
+
+  background: rgba(255, 255, 255, 0.65);
+  filter: blur(1px);
+}
+
+/* Efek ketika disentuh atau diarahkan */
+#enterLibraryBtn:hover,
+#readNowBtn:hover,
+#openBookBtn:hover {
+  transform: translateY(-4px);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.29),
+      rgba(255, 255, 255, 0.11),
+      rgba(211, 177, 125, 0.20)
+    );
+
+  border-color: rgba(255, 239, 207, 0.65);
+
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.32),
+    0 6px 0 rgba(190, 157, 111, 0.30),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* Efek tombol ditekan */
+#enterLibraryBtn:active,
+#readNowBtn:active,
+#openBookBtn:active {
+  transform: translateY(2px);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.25),
+    0 1px 0 rgba(190, 157, 111, 0.25),
+    inset 0 2px 5px rgba(0, 0, 0, 0.18);
+}
+
+/* Panah tombol */
+#enterLibraryBtn span,
+#readNowBtn span {
+  color: #f5d9a9;
+  text-shadow: 0 0 10px rgba(255, 222, 169, 0.55);
+}
+
+/* Aksesibilitas */
+#enterLibraryBtn:focus-visible,
+#readNowBtn:focus-visible,
+#openBookBtn:focus-visible {
+  outline: 2px solid #e8c995;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #enterLibraryBtn,
+  #readNowBtn,
+  #openBookBtn {
+    transition: none;
+  }
+}
+
+/* =================================
+   ARCHIVE DECORATION — COMPACT
+================================= */
+
+.library-heading {
+  padding-top: 0;
+}
+
+.archive-decoration {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 18px auto 22px;
+  color: var(--gold);
+}
+
+.archive-book-icon {
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 24px;
+
+  filter:
+    drop-shadow(0 0 5px rgba(205, 174, 125, 0.35));
+
+  opacity: 0.95;
+}
+
+.archive-divider {
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(205, 174, 125, 0.65) 12%,
+    rgba(205, 174, 125, 0.85) 50%,
+    rgba(205, 174, 125, 0.65) 88%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 5px rgba(205, 174, 125, 0.22);
+}
+
+@media (max-width: 600px) {
+  .archive-decoration {
+    margin: 15px auto 20px;
+  }
+
+  .archive-book-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+  }
+}
+
+/* =========================================
+   THE LAST HALLOWEEN
+   REFINED SPIDER & BAT ANIMATION
+========================================= */
+
+.halloween-animation {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.halloween-animation.active {
+  opacity: 1;
+}
+
+/* JARING */
+
+.halloween-web {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+
+  width: 260px;
+  height: 260px;
+
+  opacity: 0;
+  transform-origin: top right;
+  transform: scale(0.85);
+
+  animation: halloweenWebAppear 2s ease forwards;
+}
+
+.halloween-web svg {
+  width: 100%;
+  height: 100%;
+
+  filter:
+    drop-shadow(0 0 2px rgba(220, 205, 180, 0.15));
+}
+
+/* LABA-LABA */
+
+.halloween-spider {
+  position: absolute;
+  top: -110px;
+  right: 15%;
+
+  width: 70px;
+  height: 100px;
+
+  animation: spiderDescend 3s ease-in-out forwards;
+
+  transform-origin: top center;
+
+  filter:
+    drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+}
+
+/* KELELAWAR */
+
+.halloween-bat {
+  position: absolute;
+  width: 90px;
+  height: 45px;
+
+  opacity: 0;
+
+  filter:
+    drop-shadow(0 3px 5px rgba(0,0,0,0.45));
+}
+
+.halloween-bat svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* BAT 1 */
+
+.halloween-bat-1 {
+  top: 18%;
+  left: -120px;
+
+  animation:
+    batFly1 6s ease-in-out 0.5s forwards;
+}
+
+/* BAT 2 */
+
+.halloween-bat-2 {
+  top: 35%;
+  right: -120px;
+
+  transform: scale(0.8);
+
+  animation:
+    batFly2 7s ease-in-out 1.5s forwards;
+}
+
+/* BAT 3 */
+
+.halloween-bat-3 {
+  top: 12%;
+  left: -120px;
+
+  transform: scale(0.65);
+
+  animation:
+    batFly3 8s ease-in-out 2s forwards;
+}
+
+/* JARING MUNCUL */
+
+@keyframes halloweenWebAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+/* LABA-LABA TURUN */
+
+@keyframes spiderDescend {
+  0% {
+    top: -110px;
+  }
+
+  70% {
+    top: 30%;
+  }
+
+  85% {
+    top: 25%;
+  }
+
+  100% {
+    top: 28%;
+  }
+}
+
+/* LABA-LABA BERAYUN */
+
+@keyframes spiderSwing {
+  0% {
+    transform: rotate(-8deg);
+  }
+
+  25% {
+    transform: rotate(6deg);
+  }
+
+  50% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(4deg);
+  }
+
+  100% {
+    transform: rotate(-8deg);
+  }
+}
+
+/* KELELAWAR TERBANG */
+
+@keyframes batFly1 {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) scale(0.8);
+  }
+
+  15% {
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: translateX(50vw) translateY(-30px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(120vw) translateY(40px) scale(0.8);
+  }
+}
+
+@keyframes batFly2 {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) scale(0.8);
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateX(-50vw) translateY(35px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-120vw) translateY(-20px) scale(0.7);
+  }
+}
+
+@keyframes batFly3 {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) scale(0.6);
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateX(45vw) translateY(25px) scale(0.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(120vw) translateY(-35px) scale(0.6);
+  }
+}
+
+/* ANIMASI HILANG */
+
+.halloween-animation.finished {
+  opacity: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .halloween-web svg {
+    width: 150px;
+    height: 150px;
+  }
+
+  .halloween-spider {
+    right: 10%;
+    transform: scale(0.85);
+  }
+
+  .halloween-bat {
+    width: 65px;
+    height: 35px;
+  }
+}
+
+/* =========================================
+   DEKAT NAMUN JAUH — AUTUMN ANIMATION
+========================================= */
+
+.dekat-animation {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    opacity: 1;
+}
+
+/* =========================================
+   AUTUMN LEAVES
+========================================= */
+
+.autumn-leaf {
+    position: absolute;
+
+    font-size: 30px;
+
+    opacity: 0;
+    filter:
+        sepia(0.5)
+        saturate(0.75)
+        brightness(0.85);
+
+    transform-origin: center;
+}
+
+.leaf-one {
+    top: -50px;
+    left: 15%;
+    font-size: 32px;
+}
+
+.leaf-two {
+    top: -60px;
+    left: 40%;
+    font-size: 26px;
+}
+
+.leaf-three {
+    top: -50px;
+    left: 65%;
+    font-size: 35px;
+}
+
+.leaf-four {
+    top: -60px;
+    left: 85%;
+    font-size: 24px;
+}
+
+.leaf-five {
+    top: -50px;
+    left: 30%;
+    font-size: 22px;
+}
+
+.leaf-six {
+    top: -60px;
+    left: 55%;
+    font-size: 28px;
+}
+
+/* =========================================
+   OLD PAPER FRAGMENTS
+========================================= */
+
+.old-paper {
+    position: absolute;
+
+    width: 70px;
+    height: 95px;
+
+    opacity: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(230, 211, 174, 0.95),
+            rgba(180, 148, 105, 0.8)
+        );
+
+    border: 1px solid rgba(111, 82, 49, 0.45);
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.18),
+        inset 0 0 12px rgba(111, 82, 49, 0.18);
+
+    clip-path: polygon(
+        0% 8%,
+        12% 0%,
+        23% 5%,
+        36% 0%,
+        48% 7%,
+        61% 2%,
+        75% 8%,
+        88% 0%,
+        100% 10%,
+        94% 24%,
+        100% 38%,
+        93% 51%,
+        100% 67%,
+        92% 80%,
+        100% 94%,
+        82% 100%,
+        65% 93%,
+        48% 100%,
+        31% 93%,
+        15% 100%,
+        0% 91%,
+        8% 77%,
+        0% 62%,
+        7% 48%,
+        0% 32%,
+        8% 18%
+    );
+}
+
+.paper-texture {
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 5px,
+            rgba(100, 75, 45, 0.08) 6px
+        ),
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(255, 245, 215, 0.3),
+            transparent 50%
+        );
+
+    opacity: 0.6;
+}
+
+/* Posisi kertas */
+.paper-one {
+    top: -120px;
+    left: 25%;
+    width: 65px;
+    height: 90px;
+}
+
+.paper-two {
+    top: -130px;
+    left: 65%;
+    width: 50px;
+    height: 75px;
+}
+
+.paper-three {
+    top: -120px;
+    left: 45%;
+    width: 80px;
+    height: 110px;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+.dekat-animation.animate .leaf-one {
+    animation: autumnFallOne 6s ease-in-out 0.2s forwards;
+}
+
+.dekat-animation.animate .leaf-two {
+    animation: autumnFallTwo 6.5s ease-in-out 0.8s forwards;
+}
+
+.dekat-animation.animate .leaf-three {
+    animation: autumnFallThree 7s ease-in-out 0.4s forwards;
+}
+
+.dekat-animation.animate .leaf-four {
+    animation: autumnFallFour 6.2s ease-in-out 1.2s forwards;
+}
+
+.dekat-animation.animate .leaf-five {
+    animation: autumnFallFive 6.8s ease-in-out 1.5s forwards;
+}
+
+.dekat-animation.animate .leaf-six {
+    animation: autumnFallSix 7s ease-in-out 0.6s forwards;
+}
+
+/* Kertas melayang */
+.dekat-animation.animate .paper-one {
+    animation: oldPaperFloatOne 6s ease-in-out 0.5s forwards;
+}
+
+.dekat-animation.animate .paper-two {
+    animation: oldPaperFloatTwo 6.5s ease-in-out 1.3s forwards;
+}
+
+.dekat-animation.animate .paper-three {
+    animation: oldPaperFloatThree 7s ease-in-out 0.8s forwards;
+}
+
+/* =========================================
+   LEAF ANIMATIONS
+========================================= */
+
+@keyframes autumnFallOne {
+    0% {
+        top: -50px;
+        left: 15%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    35% {
+        left: 25%;
+        transform: rotate(100deg);
+    }
+
+    65% {
+        left: 10%;
+        transform: rotate(220deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 30%;
+        opacity: 0;
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes autumnFallTwo {
+    0% {
+        top: -60px;
+        left: 40%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    40% {
+        left: 55%;
+        transform: rotate(-120deg);
+    }
+
+    70% {
+        left: 35%;
+        transform: rotate(-250deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 50%;
+        opacity: 0;
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes autumnFallThree {
+    0% {
+        top: -50px;
+        left: 65%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    40% {
+        left: 80%;
+        transform: rotate(150deg);
+    }
+
+    70% {
+        left: 60%;
+        transform: rotate(280deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 75%;
+        opacity: 0;
+        transform: rotate(420deg);
+    }
+}
+
+@keyframes autumnFallFour {
+    0% {
+        top: -60px;
+        left: 85%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    40% {
+        left: 70%;
+        transform: rotate(-100deg);
+    }
+
+    70% {
+        left: 90%;
+        transform: rotate(-250deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 65%;
+        opacity: 0;
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes autumnFallFive {
+    0% {
+        top: -50px;
+        left: 30%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    45% {
+        left: 15%;
+        transform: rotate(160deg);
+    }
+
+    75% {
+        left: 35%;
+        transform: rotate(280deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 20%;
+        opacity: 0;
+        transform: rotate(420deg);
+    }
+}
+
+@keyframes autumnFallSix {
+    0% {
+        top: -60px;
+        left: 55%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    40% {
+        left: 40%;
+        transform: rotate(-140deg);
+    }
+
+    70% {
+        left: 65%;
+        transform: rotate(-260deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 45%;
+        opacity: 0;
+        transform: rotate(-360deg);
+    }
+}
+
+/* =========================================
+   OLD PAPER FLOAT
+========================================= */
+
+@keyframes oldPaperFloatOne {
+    0% {
+        top: -120px;
+        left: 25%;
+        opacity: 0;
+        transform: rotate(-20deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    40% {
+        left: 40%;
+        transform: rotate(30deg);
+    }
+
+    70% {
+        left: 20%;
+        transform: rotate(-40deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 35%;
+        opacity: 0;
+        transform: rotate(90deg);
+    }
+}
+
+@keyframes oldPaperFloatTwo {
+    0% {
+        top: -130px;
+        left: 65%;
+        opacity: 0;
+        transform: rotate(25deg);
+    }
+
+    15% {
+        opacity: 0.75;
+    }
+
+    40% {
+        left: 50%;
+        transform: rotate(-35deg);
+    }
+
+    70% {
+        left: 75%;
+        transform: rotate(50deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 60%;
+        opacity: 0;
+        transform: rotate(-100deg);
+    }
+}
+
+@keyframes oldPaperFloatThree {
+    0% {
+        top: -120px;
+        left: 45%;
+        opacity: 0;
+        transform: rotate(-10deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    40% {
+        left: 60%;
+        transform: rotate(40deg);
+    }
+
+    70% {
+        left: 35%;
+        transform: rotate(-30deg);
+    }
+
+    100% {
+        top: 110%;
+        left: 50%;
+        opacity: 0;
+        transform: rotate(110deg);
+    }
+}
+
+/* =========================================
+   ANIMATION END
+========================================= */
+
+.dekat-animation.finished {
+    animation: dekatAnimationFade 1.5s ease-out forwards;
+}
+
+@keyframes dekatAnimationFade {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dekat-animation,
+    .dekat-animation * {
+        animation-duration: 0.01ms !important;
+    }
+}
+/* =========================================
+   DEKAT NAMUN JAUH - AUTUMN WIND
+========================================= */
+
+.dekat-animation {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.dekat-animation.active {
+  opacity: 1;
+}
+
+/* DAUN MUSIM GUGUR */
+
+.autumn-leaf {
+  position: absolute;
+  left: -15%;
+  top: var(--start-y);
+
+  font-size: var(--size);
+  opacity: 0;
+
+  filter:
+    sepia(0.45)
+    saturate(0.8)
+    brightness(0.9);
+
+  animation:
+    autumnWind
+    var(--duration)
+    var(--delay)
+    linear
+    infinite;
+
+  will-change: transform;
+}
+
+/* SOBEKAN KERTAS */
+
+.old-paper {
+  position: absolute;
+  left: -15%;
+  top: var(--start-y);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(230, 216, 183, 0.95),
+      rgba(180, 153, 115, 0.9),
+      rgba(221, 204, 174, 0.95)
+    );
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 0 8px rgba(100, 70, 40, 0.18);
+
+  clip-path: polygon(
+    5% 0%,
+    90% 3%,
+    100% 12%,
+    94% 28%,
+    100% 42%,
+    91% 58%,
+    98% 74%,
+    88% 91%,
+    72% 100%,
+    48% 94%,
+    30% 100%,
+    14% 92%,
+    0% 80%,
+    7% 62%,
+    0% 45%,
+    8% 28%,
+    0% 12%
+  );
+
+  opacity: 0;
+
+  animation:
+    paperWind
+    var(--duration)
+    var(--delay)
+    linear
+    infinite;
+
+  will-change: transform;
+}
+
+/* ANIMASI DAUN */
+
+@keyframes autumnWind {
+  0% {
+    transform:
+      translate3d(
+        -10vw,
+        0,
+        0
+      )
+      rotate(var(--rotation))
+      scale(0.7);
+
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  25% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.25),
+        calc(-40px + var(--sway)),
+        0
+      )
+      rotate(180deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.5),
+        calc(40px - var(--sway)),
+        0
+      )
+      rotate(420deg)
+      scale(0.9);
+  }
+
+  75% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.75),
+        calc(-30px + var(--sway)),
+        0
+      )
+      rotate(620deg)
+      scale(1.05);
+  }
+
+  100% {
+    transform:
+      translate3d(
+        calc(var(--drift) + 100vw),
+        calc(30px - var(--sway)),
+        0
+      )
+      rotate(900deg)
+      scale(0.75);
+
+    opacity: 0;
+  }
+}
+
+/* ANIMASI KERTAS - LEBIH RINGAN DAN BERPUTAR */
+
+@keyframes paperWind {
+  0% {
+    transform:
+      translate3d(-15vw, 0, 0)
+      rotate(var(--rotation))
+      rotateY(0deg)
+      scale(0.7);
+
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.8;
+  }
+
+  20% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.2),
+        calc(-50px + var(--sway)),
+        0
+      )
+      rotate(calc(var(--rotation) + 90deg))
+      rotateY(120deg)
+      scale(1);
+  }
+
+  40% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.4),
+        calc(60px - var(--sway)),
+        0
+      )
+      rotate(calc(var(--rotation) + 240deg))
+      rotateY(270deg)
+      scale(0.85);
+  }
+
+  60% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.6),
+        calc(-30px + var(--sway)),
+        0
+      )
+      rotate(calc(var(--rotation) + 420deg))
+      rotateY(480deg)
+      scale(1.1);
+  }
+
+  80% {
+    transform:
+      translate3d(
+        calc(var(--drift) * 0.8),
+        calc(50px - var(--sway)),
+        0
+      )
+      rotate(calc(var(--rotation) + 600deg))
+      rotateY(680deg)
+      scale(0.9);
+  }
+
+  100% {
+    transform:
+      translate3d(
+        calc(var(--drift) + 100vw),
+        calc(-20px + var(--sway)),
+        0
+      )
+      rotate(calc(var(--rotation) + 900deg))
+      rotateY(var(--flip))
+      scale(0.6);
+
+    opacity: 0;
+  }
+}
+
+/* HILANG PERLAHAN */
+
+.dekat-animation.finished {
+  opacity: 0;
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .autumn-leaf,
+  .old-paper {
+    animation-duration: 1ms !important;
+  }
+}
+/* =========================================
+   ANDAI KAU BUKAN IDOLA
+   SOFT LIGHT ANIMATION
+========================================= */
+
+.andai-animation {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.andai-animation.active {
+  opacity: 1;
+}
+
+/* CAHAYA DIAGONAL */
+
+.andai-light-ray {
+  position: absolute;
+
+  width: 180%;
+  height: 55%;
+
+  top: -30%;
+  left: -100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 240, 200, 0.02) 20%,
+    rgba(255, 230, 180, 0.12) 45%,
+    rgba(255, 248, 220, 0.2) 50%,
+    rgba(255, 230, 180, 0.1) 55%,
+    transparent 80%
+  );
+
+  transform: rotate(25deg);
+  filter: blur(25px);
+
+  animation: andaiLightSweep 8s ease-in-out infinite;
+}
+
+/* CAHAYA PANTULAN */
+
+.andai-lens-flare {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  top: 20%;
+  left: -20%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 210, 0.28) 0%,
+    rgba(255, 230, 180, 0.12) 25%,
+    rgba(255, 230, 180, 0.04) 50%,
+    transparent 75%
+  );
+
+  filter: blur(8px);
+
+  animation: andaiFlareMove 9s ease-in-out infinite;
+}
+
+/* PARTIKEL CAHAYA */
+
+.andai-particle {
+  position: absolute;
+
+  left: var(--particle-x);
+  top: var(--particle-y);
+
+  width: var(--particle-size);
+  height: var(--particle-size);
+
+  border-radius: 50%;
+
+  background: rgba(255, 245, 220, 0.9);
+
+  box-shadow:
+    0 0 4px rgba(255, 240, 200, 0.8),
+    0 0 12px rgba(255, 225, 170, 0.5),
+    0 0 20px rgba(255, 220, 160, 0.25);
+
+  opacity: 0;
+
+  animation:
+    andaiParticle
+    var(--particle-duration)
+    var(--particle-delay)
+    ease-in-out
+    infinite;
+}
+
+/* CAHAYA MENYAPU */
+
+@keyframes andaiLightSweep {
+  0% {
+    transform: translateX(-20%) rotate(25deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.6;
+  }
+
+  45% {
+    transform: translateX(80%) rotate(25deg);
+    opacity: 0.8;
+  }
+
+  65% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translateX(130%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* FLARE BERGERAK */
+
+@keyframes andaiFlareMove {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translate(80vw, 30vh) scale(1.2);
+    opacity: 0.35;
+  }
+
+  75% {
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: translate(120vw, 60vh) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* DEBU BERCahaya */
+
+@keyframes andaiParticle {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.5);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate3d(20px, -30px, 0) scale(1);
+    opacity: 0.9;
+  }
+
+  80% {
+    transform: translate3d(-10px, -60px, 0) scale(0.7);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate3d(0, -90px, 0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* HILANG PERLAHAN */
+
+.andai-animation.finished {
+  opacity: 0;
+}
+
+/* AKSESIBILITAS */
+
+@media (prefers-reduced-motion: reduce) {
+  .andai-light-ray,
+  .andai-lens-flare,
+  .andai-particle {
+    animation-duration: 1ms !important;
+  }
+}
+/* HAPUS JARING ANIMASI HALLOWEEN */
+.halloween-web {
+  display: none !important;
+}
+.halloween-web {
+  display: block !important;
+
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  width: 180px;
+  height: 180px;
+
+  opacity: 0;
+  transform: scale(0.8);
+  transform-origin: top right;
+
+  animation: halloweenWebAppear 2s ease forwards;
+}
+
+.halloween-web svg {
+  width: 100%;
+  height: 100%;
+}
+.halloween-spider {
+  position: absolute;
+  top: -110px;
+  right: 15%;
+
+  width: 70px;
+  height: 100px;
+
+  animation:
+    spiderDescend 3s ease-in-out forwards,
+    spiderSwing 4s ease-in-out 3s infinite;
+
+  transform-origin: top center;
+}
+.halloween-spider {
+  overflow: visible;
+}
+
+.halloween-spider svg {
+  overflow: visible;
+}
+/* HALT SPIDER SWING */
+.halloween-spider {
+  animation-name: spiderDescend !important;
+  animation-duration: 3s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+
+  transform: none !important;
+  rotate: none !important;
+}
+/* =========================================
+   EURIKA: MILIK KITA?
+   RAIN ANIMATION
+========================================= */
+
+.eurika-rain {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+/* HUJAN TIPIS */
+
+.rain-drop {
+  position: absolute;
+  top: -30px;
+
+  width: 1px;
+  height: 18px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(210, 220, 235, 0.5),
+    transparent
+  );
+
+  transform: rotate(-8deg);
+
+  animation: eurikaRainFall linear infinite;
+}
+
+/* HUJAN BESAR */
+
+.rain-drop-large {
+  width: 2px;
+  height: 35px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(220, 230, 245, 0.3),
+    rgba(220, 230, 245, 0.7),
+    transparent
+  );
+
+  filter: blur(0.5px);
+}
+
+/* GERAK HUJAN */
+
+@keyframes eurikaRainFall {
+  0% {
+    transform: translateY(-50px) translateX(0) rotate(-8deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(-30px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+/* KABUT */
+
+.eurika-mist {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 70%,
+      rgba(180, 190, 210, 0.08),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 30%,
+      rgba(180, 190, 210, 0.05),
+      transparent 60%
+    );
+
+  animation: eurikaMist 8s ease-in-out infinite alternate;
+}
+
+@keyframes eurikaMist {
+  0% {
+    opacity: 0.2;
+    transform: translateX(-2%);
+  }
+
+  100% {
+    opacity: 0.7;
+    transform: translateX(2%);
+  }
+}
+/* =========================================
+   TEKS DENGAN GARIS VERTIKAL DI SISI KIRI
+========================================= */
+
+.vertical-line-text {
+    display: block;
+    border-left: 4px solid currentColor;
+    padding: 10px 14px;
+    margin: 8px 0;
+
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 0 4px 4px 0;
+
+    color: inherit;
+    line-height: inherit;
+    text-indent: 0 !important;
+}
+
+.vertical-line-text.italic {
+    font-style: italic;
+}
+
+.vertical-line-text.bold {
+    font-weight: bold;
+}
+
+.vertical-line-text.italic.bold {
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* =========================================
+   WELCOME — VIDEO KARAKTER TRANSPARAN
+========================================= */
+.welcome-content {
+  transform: translateY(-22px);
+}
+
+.welcome-characters {
+  display: block;
+  /* Perbesar tampilan video tanpa memotong rasio/aspek asli */
+  width: min(460px, 92vw);
+  height: 320px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  margin: 8px auto -18px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .18));
+}
+
+@media (max-width: 600px) {
+  .welcome-content {
+    transform: translateY(-16px);
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  .welcome-characters {
+    width: min(460px, 92vw);
+    height: 300px;
+    margin-top: 7px;
+    margin-bottom: -17px;
+  }
+}
+/* POSISI TOMBOL MASUK PERPUSTAKAAN */
+.welcome-content .button {
+    position: relative;
+    z-index: 5;
+    margin-top: 10px;
+    transform: translateY(-12px);
+}
+
+/* KETERANGAN DI BAWAH TOMBOL */
+.welcome-content .tiny-note {
+    margin-top: 8px;
+    transform: translateY(-12px);
+}
+/* =========================================
+   TOMBOL MASUK — EFEK KARAKTER MENGINJAK
+========================================= */
+
+.welcome-content .button {
+    position: relative;
+    z-index: 5;
+    margin-top: -155px !important;
+}
+
+/* Keterangan tetap mengikuti tombol */
+.welcome-content .tiny-note {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .welcome-content .button {
+        margin-top: -155px !important;
+    }
+}
+/* =========================================
+   PENYESUAIAN AKHIR HALAMAN SAMBUTAN
+========================================= */
+
+/* PENYESUAIAN AKHIR HALAMAN SAMBUTAN */
+
+/* Video karakter dinaikkan */
+.welcome-characters {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    object-position: center center !important;
+    transform: translate(-25px, -40px) !important;
+}
+
+/* Tombol dinaikkan sedikit lagi */
+#enterLibraryBtn {
+    position: relative !important;
+    z-index: 10 !important;
+    transform: translateY(-50px) !important;
+}
+
+/* Posisi hover tetap konsisten */
+#enterLibraryBtn:hover {
+    transform: translateY(-63px) !important;
+}/* POSISI TULISAN DI BAWAH TOMBOL */
+/* Sembunyikan keterangan kecil */
+#welcomePage .tiny-note {
+    display: none !important;
+}
+
+
+/* =========================================
+   WELCOME ENTRY — FINAL POSITION
+========================================= */
+
+.welcome-entry {
+    position: relative;
+    isolation: isolate;
+    z-index: 5;
+
+    width: min(700px, 90vw);
+    margin: -90px auto 0;
+
+    /* Geser keseluruhan komposisi ke kiri */
+    transform: translate(-18px, 85px);
+}
+
+/* PNG karakter */
+.welcome-button-characters {
+    position: absolute;
+
+    width: 120%;
+    max-width: none;
+    height: auto;
+
+    left: 50%;
+    top: 50%;
+
+    /* Turunkan PNG agar lebih dekat ke tombol */
+    transform: translate(-50%, calc(-50% - 115px));
+
+    display: block;
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Tombol masuk */
+#welcomePage #enterLibraryBtn {
+    position: relative;
+    display: flex;
+
+    width: 82%;
+    min-height: 68px;
+    height: 68px;
+
+    margin: 0 auto !important;
+    padding: 12px 20px;
+
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    white-space: nowrap;
+    transform: translateY(-50px) !important;
+
+    border-radius: 25px;
+    z-index: 2;
+}
+
+/* Tulisan tombol */
+#welcomePage #enterLibraryBtn span {
+    display: inline-block;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+/* Hover */
+#welcomePage #enterLibraryBtn:hover {
+    transform: translateY(-53px) !important;
+}
+
+/* Sembunyikan tulisan kecil */
+#welcomePage .tiny-note {
+    display: none !important;
+}
+
+/* Sembunyikan footer */
+#welcomePage .welcome-footer {
+    display: none !important;
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .welcome-entry {
+        width: 90vw;
+        margin-top: -90px;
+        transform: translate(-18px, 85px);
+    }
+
+    
+/* PNG — MERANGKUL SUDUT TOMBOL */
+
+/* PNG — MENEMPEL DAN BERADA DI ATAS TOMBOL */
+#welcomePage .welcome-button-characters {
+    width: 106% !important;
+    transform: translate(-50%, calc(-50% - 82px)) !important;
+    z-index: 20 !important;
+    pointer-events: none;
+}
+
+/* Tombol tetap berada di bawah PNG */
+#welcomePage #enterLibraryBtn {
+    position: relative;
+    z-index: 10 !important;
+}
+
+
+@media (max-width: 600px) {
+    #welcomePage .welcome-button-characters {
+        width: 100% !important;
+transform: translate(-50%, calc(-50% - 82px)) !important;
+    }
+}
+
+
+    #welcomePage #enterLibraryBtn {
+        width: 82%;
+        min-height: 64px;
+        height: 64px;
+        padding: 10px 8px;
+        gap: 8px;
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================
+   FINAL ADJUSTMENT — WELCOME PAGE
+========================================= */
+
+/* Video dinaikkan sedikit lagi */
+#welcomePage .welcome-characters {
+    transform: translate(-25px, -60px) !important;
+}
+
+/* PNG diturunkan sedikit lagi */
+#welcomePage .welcome-button-characters {
+    transform: translate(-50%, calc(-50% - 92px)) !important;
+    z-index: 20 !important;
+    pointer-events: none;
+}
+
+/* Tombol tetap pada posisi sebelumnya */
+#welcomePage #enterLibraryBtn {
+    transform: translateY(-50px) !important;
+    position: relative;
+    z-index: 10;
+}
+
+/* Penyesuaian HP */
+@media (max-width: 600px) {
+
+    #welcomePage .welcome-characters {
+        transform: translate(-25px, -60px) !important;
+    }
+
+    #welcomePage .welcome-button-characters {
+        transform: translate(-50%, calc(-50% - 92px)) !important;
+        z-index: 20 !important;
+    }
+
+}
+/* VIDEO SAMBUTAN — TAMPIL SEGERA */
+#welcomePage .welcome-characters {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* =====================================
+   MENU HAMBURGER + PILIHAN BAHASA
+===================================== */
+.topbar {
+  position: relative;
+  z-index: 30;
+}
+
+.topbar-right {
+  position: relative;
+}
+
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 50%;
+  padding: 0;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 17px;
+  height: 1.7px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(6.7px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-6.7px) rotate(-45deg);
+}
+
+.library-menu {
+  position: fixed;
+  top: 76px;
+  right: 22px;
+  z-index: 1000;
+  width: min(285px, calc(100vw - 40px));
+  padding: 19px;
+  border: 1px solid rgba(200,170,120,.32);
+  border-radius: 14px;
+  background: rgba(20,25,38,.97);
+  box-shadow: 0 18px 50px rgba(0,0,0,.48);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+}
+
+.library-menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.library-menu-heading {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .25em;
+  font-weight: 600;
+  margin-bottom: 17px;
+}
+
+.menu-section-title {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.language-options {
+  display: grid;
+  gap: 5px;
+}
+
+.language-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 27px 1fr 18px;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.language-option:hover,
+.language-option.active {
+  background: rgba(200,170,120,.10);
+  border-color: rgba(200,170,120,.24);
+}
+
+.language-flag {
+  font-size: 17px;
+}
+
+.language-check {
+  color: var(--gold);
+  opacity: 0;
+  text-align: center;
+}
+
+.language-option.active .language-check {
+  opacity: 1;
+}
+
+.menu-divider {
+  height: 1px;
+  background: #ffffff18;
+  margin: 15px 0;
+}
+
+.menu-music-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.menu-music-row .icon-button {
+  flex: 0 0 36px;
+}
+
+
+
+/* Tombol hamburger tambahan pada halaman sambutan dan halaman baca */
+.extra-menu-toggle {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 1001;
+  background: rgba(20,25,38,.72);
+  border: 1px solid rgba(200,170,120,.32);
+  color: var(--ink);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* =================================
+   LABEL JENIS BACAAN
+================================= */
+
+.story-type {
+    display: inline-block;
+    width: fit-content;
+
+    margin-top: 8px;
+    padding: 5px 11px;
+
+    border: 1px solid rgba(200, 170, 120, .4);
+    border-radius: 20px;
+
+    background: rgba(200, 170, 120, .09);
+
+    color: #d8bd91;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.story-card small {
+    display: block;
+    margin-top: 7px;
+}
+
+/* =================================
+   BLOK TEKS RATA TENGAH DI PEMBACA
+================================= */
+.centered-story-text {
+    display: block;
+    width: 100%;
+    margin: 1.1em auto;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.8;
+    white-space: normal;
+}
+
+.centered-story-text strong {
+    font-weight: 700;
+}
+
+.centered-story-text em {
+    font-style: italic;
+}
+/* =================================
+   LABEL STATUS CERITA
+================================= */
+
+.story-labels {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.story-labels .story-type,
+.story-labels .story-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 0;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+/* STATUS END */
+.story-status.end {
+    color: #b8bdc5;
+    background: rgba(170, 180, 195, .09);
+    border: 1px solid rgba(170, 180, 195, .4);
+}
+
+/* STATUS ON GOING */
+.story-status.on-going {
+    color: #8ed6a2;
+    background: rgba(75, 190, 110, .10);
+    border: 1px solid rgba(75, 190, 110, .45);
+}
+/* =================================
+   JUDUL BUKU BERGERAK TANPA HENTI
+================================= */
+
+.reader-book-title {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    gap: 10px;
+}
+
+.reader-title-marquee {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.reader-title-text {
+    display: inline-block;
+    width: max-content;
+    padding-left: 100%;
+    animation: readerTitleMove 13s linear infinite;
+    will-change: transform;
+}
+
+.reader-title-text::after {
+    content: attr(data-title);
+    display: inline-block;
+    padding-left: 65px;
+}
+
+@keyframes readerTitleMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.reader-type-label {
+    flex-shrink: 0;
+}
+
+/* Berhenti sementara ketika judul disentuh */
+.reader-title-marquee:active .reader-title-text {
+    animation-play-state: paused;
+}
+/* Toolbar baca tanpa judul cerita */
+.reader-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.reader-toolbar .reader-tools {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   READER TOOLBAR - SEPARATE GLASS PANELS
+========================================= */
+
+/* Tombol kembali: kotak tersendiri */
+.reader-toolbar .text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0 13px;
+
+    border: 1px solid rgba(210, 190, 150, .35);
+    border-radius: 14px;
+
+    background: rgba(20, 25, 36, .78);
+    color: #d6bd8e;
+
+    font-size: 11px;
+    white-space: nowrap;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .16);
+}
+
+/* Panel tombol kontrol: satu kotak tersendiri */
+.reader-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 5px;
+
+    border: 1px solid rgba(210, 190, 150, .32);
+    border-radius: 16px;
+
+    background: rgba(20, 25, 36, .78);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .16);
+
+    flex-shrink: 0;
+}
+
+/* Tombol di dalam panel */
+.reader-tools .icon-button {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .055);
+    color: #e5d6b8;
+
+    font-size: 12px;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.reader-tools .icon-button:active {
+    transform: scale(.92);
+    background: rgba(210, 190, 150, .18);
+}
+
+/* Toolbar tetap mempertahankan posisi kiri dan kanan */
+.reader-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .reader-toolbar {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 8px;
+    }
+
+    .reader-toolbar .text-button {
+        min-height: 39px;
+        padding: 0 10px;
+        font-size: 10px;
+        border-radius: 12px;
+    }
+
+    .reader-tools {
+        gap: 3px;
+        padding: 4px;
+        border-radius: 14px;
+    }
+
+    .reader-tools .icon-button {
+        width: 32px;
+        height: 32px;
+        font-size: 10px;
+    }
+}
+.reader-toolbar .text-button {
+    min-width: 148px;
+    padding-left: 15px;
+    padding-right: 15px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .reader-toolbar .text-button {
+        min-width: 148px;
+        padding-left: 12px;
+        padding-right: 12px;
+        font-size: 10px;
+    }
+}
+/* SUBTITLE CERITA DI PERPUSTAKAAN */
+.story-subtitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+
+    margin: 5px 0 10px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.45;
+
+    color: #aaa7a2;
+    letter-spacing: .015em;
+}
+
+/* =========================================
+   FIX SUBTITLE SAMPUL CERITA 5
+========================================= */
+
+#frontCover.theme-tokohutama .cover-subtitle {
+    display: block !important;
+
+    position: absolute !important;
+    left: 7% !important;
+    right: 7% !important;
+    bottom: 16% !important;
+
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+
+    text-align: center !important;
+
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(13px, 3.5vw, 19px) !important;
+    font-style: italic !important;
+    line-height: 1.5 !important;
+
+    color: #e8dce9 !important;
+    text-shadow: 0 2px 8px #000 !important;
+
+    z-index: 4 !important;
+    pointer-events: none;
+}
+
+/* =========================================
+   LANJUTKAN MEMBACA — MATCH BACA SEKARANG
+========================================= */
+
+#continueReadingBtn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    color: #fff4df;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.07) 45%,
+        rgba(190, 155, 105, 0.13)
+    );
+
+    border: 1px solid rgba(255, 239, 207, 0.38);
+    border-radius: 15px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.28),
+        0 4px 0 rgba(190, 157, 111, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.12);
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Pantulan cahaya kaca */
+#continueReadingBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        115deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.20) 48%,
+        transparent 75%
+    );
+
+    opacity: 0.7;
+}
+
+/* Kilau bagian atas */
+#continueReadingBtn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    pointer-events: none;
+
+    background: rgba(255, 255, 255, 0.65);
+    filter: blur(1px);
+}
+
+/* Efek hover */
+#continueReadingBtn:hover {
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.29),
+        rgba(255, 255, 255, 0.11),
+        rgba(211, 177, 125, 0.20)
+    );
+
+    border-color: rgba(255, 239, 207, 0.65);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.32),
+        0 6px 0 rgba(190, 157, 111, 0.30),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* Efek ketika ditekan */
+#continueReadingBtn:active {
+    transform: translateY(2px);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        0 1px 0 rgba(190, 157, 111, 0.25),
+        inset 0 2px 5px rgba(0, 0, 0, 0.18);
+}
+
+/* Warna panah */
+#continueReadingBtn span {
+    color: #f5d9a9;
+    text-shadow: 0 0 10px rgba(255, 222, 169, 0.55);
+}
+
+/* Fokus */
+#continueReadingBtn:focus-visible {
+    outline: 2px solid #e8c995;
+    outline-offset: 5px;
+}
+
+/* Hormati pengaturan pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+    #continueReadingBtn {
+        transition: none;
+    }
+}

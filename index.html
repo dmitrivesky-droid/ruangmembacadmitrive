@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111522">
+  <title>Ruang Dmitrive Sky — Perpustakaan Cerita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <audio id="welcomeMusic" src="assets/music/sambutan.mp3" loop preload="auto"></audio>
+
+<audio id="backgroundMusic" src="assets/music/background.mp3" loop preload="auto"></audio>
+
+  <main>
+    <!-- HALAMAN SELAMAT DATANG -->
+    <section id="welcomePage" class="screen welcome-screen active">
+      <button class="icon-button menu-toggle extra-menu-toggle" type="button" aria-label="Buka menu pengaturan" aria-expanded="false" aria-controls="libraryMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="welcome-glow"></div>
+      <div class="welcome-content">
+        <p class="eyebrow">A PRIVATE WORLD OF STORIES</p>
+        <h1>Ruang <span>Dmitrive Sky</span></h1>
+        <p class="welcome-id">Selamat datang di ruang kecil tempat cerita menemukan rumahnya.</p>
+        <p class="welcome-en">Welcome to a quiet place where every story finds its home.</p>
+      <video
+  class="welcome-characters"
+  src="assets/video/welcome-characters.webm"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="auto"
+  aria-label="Tiga karakter animasi yang berjoget"
+></video>
+        <div class="welcome-entry">
+
+  <!-- ORNAMEN KARAKTER DI LUAR TOMBOL -->
+  <img
+    src="assets/ornaments/welcome-button.png"
+    class="welcome-button-characters"
+    alt=""
+  >
+
+  <!-- TOMBOL ASLI -->
+  <button id="enterLibraryBtn" class="button button-primary">
+    <span>Masuk ke Perpustakaan</span>
+    <span>↗</span>
+  </button>
+
+        </div>
+        <p class="tiny-note">Buka halaman, temukan cerita, dan biarkan dirimu tenggelam di dalamnya.</p>
+      </div>
+      <div class="welcome-footer">D M I T R I V E &nbsp; S K Y</div>
+    </section>
+
+    <!-- HALAMAN PERPUSTAKAAN -->
+    <section id="libraryPage" class="screen library-screen">
+      <header class="topbar">
+        <a class="brand" href="#" id="homeBtn">Ruang <b>Dmitrive Sky</b></a>
+        <div class="topbar-right">
+          <button class="icon-button menu-toggle" id="menuToggle"
+            aria-label="Buka menu pengaturan" aria-expanded="false"
+            aria-controls="libraryMenu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </header>
+      <section class="library-heading">
+        <div class="archive-decoration">
+  <svg viewBox="0 0 64 64" class="archive-book-icon"
+       aria-hidden="true">
+    <path d="M32 15
+      C23 9 14 10 7 13
+      V48
+      C16 45 25 46 32 53
+      C39 46 48 45 57 48
+      V13
+      C50 10 41 9 32 15Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linejoin="round"/>
+    <path d="M32 15 V53"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"/>
+  </svg>
+  <div class="archive-divider"></div>
+        </div>
+        <p class="eyebrow">THE STORY ARCHIVE</p>
+        <h2>Perpustakaan <i>kita.</i></h2>
+        <p>Setiap sampul menyimpan dunia yang berbeda. Pilih satu, lalu mulailah perjalananmu.</p>
+      </section>
+      <div id="storyGrid" class="story-grid"></div>
+      <footer class="site-footer">A little universe by Dmitrive Sky · <span id="year"></span></footer>
+    </section>
+
+    <!-- MENU PENGATURAN BERSAMA UNTUK SEMUA HALAMAN -->
+        <div class="library-menu" id="libraryMenu" aria-hidden="true">
+          <div class="library-menu-heading">PENGATURAN</div>
+          <div class="menu-section-title">Bahasa / Language</div>
+          <div class="language-options" role="group" aria-label="Pilih bahasa cerita">
+            <button class="language-option active" type="button" data-language="id">
+              <span class="language-flag">🇮🇩</span><span>Indonesia</span><span class="language-check">✓</span>
+            </button>
+            <button class="language-option" type="button" data-language="en">
+              <span class="language-flag">🇬🇧</span><span>English</span><span class="language-check">✓</span>
+            </button>
+            <button class="language-option" type="button" data-language="ja">
+              <span class="language-flag">🇯🇵</span><span>日本語</span><span class="language-check">✓</span>
+            </button>
+            <button class="language-option" type="button" data-language="ko">
+              <span class="language-flag">🇰🇷</span><span>한국어</span><span class="language-check">✓</span>
+            </button>
+          </div>
+          <div class="menu-divider"></div>
+          <div class="menu-section-title">Musik</div>
+          <div class="menu-music-row">
+            <span class="music-state" id="musicState">♫ Musik aktif</span>
+            <button class="icon-button" id="musicToggle" aria-label="Jeda atau putar musik">Ⅱ</button>
+          </div>
+        </div>
+
+    <!-- POPUP DETAIL CERITA -->
+    <div id="storyModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <article class="modal-card shimmer-border">
+        <button class="close-button" id="closeModal" aria-label="Tutup">×</button>
+        <div class="modal-cover-wrap"><img id="modalCover" src="" alt="Sampul cerita"></div>
+        <div class="modal-copy">
+          <p class="eyebrow">A STORY WAITING FOR YOU</p>
+          <h2 id="modalTitle"></h2>
+          <div class="story-heading">
+  <h2 id="modalTitle"></h2>
+  <span id="modalType" class="story-type"></span>
+</div>
+
+<p id="modalGenre" class="genre-label"></p>
+          <p id="modalDescription" class="modal-description"></p>
+          <button id="readNowBtn" class="button button-primary">Baca sekarang <span>→</span></button>
+ <button
+  id="continueReadingBtn"
+  class="button button-primary"
+  hidden
+>
+  Lanjutkan membaca <span>→</span>
+ </button>
+        </div>
+      </article>
+    </div>
+
+<!-- MODE BACA -->
+<section id="readerPage" class="screen reader-screen">
+
+  <header class="reader-toolbar">
+    <button id="backToLibrary" class="text-button">
+      ← Kembali ke Perpustakaan
+    </button>
+
+    <div class="reader-tools">
+      <button id="readerMusicToggle" class="icon-button"
+        aria-label="Jeda atau lanjutkan musik">Ⅱ</button>
+
+      <button id="fontDown" class="icon-button"
+        aria-label="Perkecil tulisan">A−</button>
+
+      <button id="fontUp" class="icon-button"
+        aria-label="Perbesar tulisan">A+</button>
+
+      <button id="exitReader" class="icon-button"
+        aria-label="Keluar dari buku">×</button>
+    </div>
+  </header>
+
+  <div class="book-stage">
+
+    <div class="book-cover front-cover" id="frontCover">
+      <div class="cover-frame">
+      <p class="cover-kicker" id="bookCoverType">A NOVEL</p>
+        <h1 id="bookCoverTitle">Judul Cerita</h1>
+        <div id="bookCoverSubtitle" class="cover-subtitle"></div>
+        <div class="cover-ornament">✦</div>
+        <p class="cover-author">DMITRIVE SKY</p>
+      </div>
+
+      <button class="button button-primary cover-start" id="openBookBtn">
+        Buka buku
+      </button>
+    </div>
+
+    <article class="paper-page hidden" id="paperPage">
+      <div class="paper-inner">
+        <div class="paper-content" id="paperContent"></div>
+        <div class="page-number" id="pageNumber"></div>
+      </div>
+    </article>
+
+ <div class="reader-navigation hidden" id="readerNavigation">
+
+  <button class="page-arrow" id="prevPage"
+    aria-label="Halaman sebelumnya">‹</button>
+
+  <div class="page-search">
+    <input
+      type="number"
+      id="pageSearch"
+      min="1"
+      placeholder="Cari halaman"
+      aria-label="Cari nomor halaman"
+    >
+    <span id="pageTotal">/ 0</span>
+  </div>
+
+  <button class="page-arrow" id="nextPage"
+    aria-label="Halaman berikutnya">›</button>
+
+ </div>
+
+  </div>
+</section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
