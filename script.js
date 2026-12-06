@@ -19902,6 +19902,8 @@ function renderLibrary() {
       ? `<img
           src="${story.cover}"
           alt="Sampul ${escapeHTML(story.title)}"
+          loading="lazy"
+          decoding="async"
           onerror="this.style.background='#303747';this.style.minHeight='230px'"
         >`
       : `<div class="story-placeholder">
@@ -19948,9 +19950,15 @@ function escapeHTML(value) {
 
 function openStoryModal(story) {
   selectedStory = story;
-  $("modalCover").src = story.cover;
-
-    $("modalCover").alt = "Sampul " + story.title;
+  const modalCover = $("modalCover");
+  modalCover.loading = "eager";
+  modalCover.decoding = "async";
+  modalCover.fetchPriority = "high";
+  modalCover.src = story.cover;
+  modalCover.alt = "Sampul " + story.title;
+  if (typeof modalCover.decode === "function") {
+    modalCover.decode().catch(() => {});
+  }
   $("modalTitle").textContent = story.title;
 // Tampilkan tombol lanjutkan jika cerita memiliki riwayat
 const savedProgress = getReadingProgress(story.id);
@@ -21019,7 +21027,7 @@ if (story.introVideo) {
           src="${escapeHTML(story.introVideo)}"
           controls
           playsinline
-          preload="metadata"
+          preload="none"
         ></video>
 
         <button
@@ -21165,6 +21173,8 @@ addPage(
           class="back-cover-image"
           src="${escapeHTML(story.cover)}"
           alt="Sampul belakang ${escapeHTML(story.title)}"
+          loading="lazy"
+          decoding="async"
         >
       </div>
     </div>
