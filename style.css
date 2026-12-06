@@ -3526,7 +3526,7 @@ button {
             rgba(12, 9, 16, .12),
             rgba(12, 9, 16, .30)
         ),
-        url("assets/cover/halloween-background.png")
+        url("assets/cover/halloween-background.jpg")
         center center / 100% 100% no-repeat !important;
 }
 
@@ -3711,7 +3711,7 @@ button {
             rgba(12, 8, 24, .08),
             rgba(12, 8, 24, .04)
         ),
-        url("assets/cover/andai-background.png")
+        url("assets/cover/andai-background.jpg")
         center center / cover no-repeat !important;
 
     position: relative;
@@ -3791,7 +3791,7 @@ button {
             rgba(12, 19, 30, .12),
             rgba(12, 19, 30, .24)
         ),
-        url("assets/cover/eurika-background.png")
+        url("assets/cover/eurika-background.jpg")
         center center / 100% 100% no-repeat !important;
 
     position: relative;
@@ -3918,7 +3918,7 @@ button {
             rgba(13, 9, 25, .28),
             rgba(13, 9, 25, .38)
         ),
-        url("assets/cover/andai-background.png")
+        url("assets/cover/andai-background.jpg")
         center center / 100% 100% no-repeat !important;
 }
 
@@ -3954,7 +3954,7 @@ button {
             rgba(12, 19, 30, .32),
             rgba(12, 19, 30, .48)
         ),
-        url("assets/cover/eurika-background.png")
+        url("assets/cover/eurika-background.jpg")
         center center / 100% 100% no-repeat !important;
 }
 
@@ -4037,7 +4037,7 @@ button {
             rgba(8, 7, 13, 0.18),
             rgba(8, 7, 13, 0.28)
         ),
-        url("assets/cover/halloween-background.png")
+        url("assets/cover/halloween-background.jpg")
         center center / 100% 100% no-repeat !important;
 
     background-color: #0b0910 !important;
@@ -4288,7 +4288,7 @@ button {
             rgba(25, 28, 38, .04),
             rgba(25, 28, 38, .04)
         ),
-        url("assets/cover/tokohutama-background.png")
+        url("assets/cover/tokohutama-background.jpg")
         center center / 100% 100% no-repeat !important;
 }
 
@@ -4370,7 +4370,7 @@ button {
             rgba(24, 27, 36, .42),
             rgba(24, 27, 36, .58)
         ),
-        url("assets/cover/tokohutama-background.png")
+        url("assets/cover/tokohutama-background.jpg")
         center center / 100% 100% no-repeat !important;
 }
 

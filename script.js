@@ -22554,11 +22554,11 @@ $("readerPage").addEventListener("pointerdown", (event) => {
 // MOTIF KERTAS PEMBUKA CHAPTER
 // Tambahkan cerita baru di sini jika diperlukan.
 const CHAPTER_ORNAMENTS = {
-  andai: "assets/ornaments/andai.png",
-  eurika: "assets/ornaments/eurika.png",
-  halloween: "assets/ornaments/halloween.png",
-  dekat: "assets/ornaments/dekat.png",
-  tokohutama: "assets/ornaments/tokohutama.png"
+  andai: "assets/ornaments/andai.jpg",
+  eurika: "assets/ornaments/eurika.jpg",
+  halloween: "assets/ornaments/halloween.jpg",
+  dekat: "assets/ornaments/dekat.jpg",
+  tokohutama: "assets/ornaments/tokohutama.jpg"
 };
 // MOTIF KERTAS HALAMAN PEMBUKA SETIAP CERITA
 const STORY_PAPERS = {
