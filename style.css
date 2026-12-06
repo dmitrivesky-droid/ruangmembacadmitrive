@@ -7238,3 +7238,15 @@ transform: translate(-50%, calc(-50% - 82px)) !important;
   .account-trigger { height: 40px; min-width: 60px; padding: 0 12px; font-size: 11px; }
   .account-card { padding: 28px 19px 20px; }
 }
+
+
+/* Pastikan atribut hidden pada elemen akun selalu dihormati. */
+#accountForm[hidden],
+#accountProfile[hidden],
+#googleAccountButton[hidden],
+#accountSwitchText[hidden],
+#accountFavoriteList[hidden],
+#accountNameLabel[hidden],
+#accountForgot[hidden] {
+  display: none !important;
+}
