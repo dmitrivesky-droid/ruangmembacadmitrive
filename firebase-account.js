@@ -196,6 +196,7 @@
       form.hidden = true;
       google.hidden = true;
       switchText.hidden = true;
+      $("accountFavoriteList").hidden = false;
     } else {
       $("accountButton").textContent = "Masuk";
       $("accountTitle").textContent = mode === "register" ? "Buat akun baru" : "Selamat datang kembali";
@@ -203,6 +204,7 @@
       form.hidden = false;
       google.hidden = false;
       switchText.hidden = false;
+      $("accountFavoriteList").hidden = true;
     }
   }
 
@@ -245,9 +247,6 @@
     $("accountClose").addEventListener("click", closeAccount);
     $("accountModal").addEventListener("click", function (event) {
       if (event.target.dataset.accountClose) closeAccount();
-    });
-    $("accountSwitch").addEventListener("click", function () {
-      setMode(mode === "login" ? "register" : "login");
     });
     $("accountForm").addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -318,6 +317,7 @@
       favorites[selectedStoryId] = next;
       writeFavorites(favorites);
       updateFavoriteButton();
+      renderFavoriteList();
       if (currentUser) {
         try {
           await db.collection("users").doc(currentUser.uid).collection("favorites").doc(selectedStoryId).set(next, { merge: true });
