@@ -19366,9 +19366,6 @@ function saveReadingProgress() {
         updatedAt: Date.now()
       })
     );
-    if (typeof window.RDSyncProgress === "function") {
-      window.RDSyncProgress(selectedStory.id, currentPage, Date.now());
-    }
   } catch (error) {
     console.warn("Posisi bacaan tidak dapat disimpan:", error);
   }
@@ -19380,7 +19377,38 @@ $("year").textContent = new Date().getFullYear();
 
 
 // SISTEM PERPINDAHAN HALAMAN + MUSIK + VIDEO
-function showScreen(id) {
+// Riwayat internal agar gestur Back Android kembali ke halaman sebelumnya,
+// bukan langsung menutup website.
+const APP_HISTORY_KEY = "ruangDmitriveScreen";
+
+if (!history.state || !history.state[APP_HISTORY_KEY]) {
+  history.replaceState(
+    { ...(history.state || {}), [APP_HISTORY_KEY]: "welcomePage" },
+    "",
+    location.href
+  );
+}
+
+function showScreen(id, options = {}) {
+  const { fromHistory = false, replaceHistory = false } = options;
+
+  // Simpan perpindahan halaman ke riwayat browser.
+  if (!fromHistory && screens.includes(id)) {
+    const currentScreen = history.state?.[APP_HISTORY_KEY];
+
+    if (currentScreen !== id) {
+      const nextState = {
+        ...(history.state || {}),
+        [APP_HISTORY_KEY]: id
+      };
+
+      if (replaceHistory) {
+        history.replaceState(nextState, "", location.href);
+      } else {
+        history.pushState(nextState, "", location.href);
+      }
+    }
+  }
 
   // Pindah halaman
   screens.forEach(screenId => {
@@ -19456,6 +19484,33 @@ function showScreen(id) {
   updateWelcomeMenu();
 window.scrollTo(0, 0);
 }
+
+// Tangani gestur Back/Forward browser (termasuk swipe dari tepi layar HP).
+window.addEventListener("popstate", event => {
+  // Jika popup detail cerita sedang terbuka, gestur Back menutup popup dahulu.
+  if ($("storyModal")?.classList.contains("open")) {
+    closeModal(true);
+  }
+
+  const targetScreen = event.state?.[APP_HISTORY_KEY] || "welcomePage";
+
+  // Jika sedang membaca, kembali ke perpustakaan.
+  // Jika di perpustakaan, kembali ke halaman sambutan.
+  // Jika sudah di sambutan, tahan di halaman ini agar web tidak tertutup.
+  if (screens.includes(targetScreen)) {
+    showScreen(targetScreen, { fromHistory: true });
+
+    if (targetScreen === "welcomePage") {
+      history.pushState(
+        { ...(history.state || {}), [APP_HISTORY_KEY]: "welcomePage" },
+        "",
+        location.href
+      );
+    }
+  } else {
+    showScreen("welcomePage", { fromHistory: true });
+  }
+});
 
 
 // EFEK KILAPAN SAAT MEMASUKI PERPUSTAKAAN
@@ -19905,8 +19960,6 @@ function renderLibrary() {
       ? `<img
           src="${story.cover}"
           alt="Sampul ${escapeHTML(story.title)}"
-          loading="lazy"
-          decoding="async"
           onerror="this.style.background='#303747';this.style.minHeight='230px'"
         >`
       : `<div class="story-placeholder">
@@ -19953,17 +20006,10 @@ function escapeHTML(value) {
 
 function openStoryModal(story) {
   selectedStory = story;
-  const modalCover = $("modalCover");
-  modalCover.loading = "eager";
-  modalCover.decoding = "async";
-  modalCover.fetchPriority = "high";
-  modalCover.src = story.cover;
-  modalCover.alt = "Sampul " + story.title;
-  if (typeof modalCover.decode === "function") {
-    modalCover.decode().catch(() => {});
-  }
+  $("modalCover").src = story.cover;
+
+    $("modalCover").alt = "Sampul " + story.title;
   $("modalTitle").textContent = story.title;
-  if (typeof window.RDSetSelectedStory === "function") window.RDSetSelectedStory(story.id, story.title);
 // Tampilkan tombol lanjutkan jika cerita memiliki riwayat
 const savedProgress = getReadingProgress(story.id);
 const continueButton = $("continueReadingBtn");
@@ -19977,13 +20023,38 @@ $("modalType").textContent = story.type || "";
 
 $("modalGenre").textContent = story.genre || "";
   $("modalDescription").innerHTML = formatText(story.description);
-  if (typeof window.RDUpdateFavoriteButton === "function") window.RDUpdateFavoriteButton();
 
   $("storyModal").classList.add("open");
   $("storyModal").setAttribute("aria-hidden", "false");
+
+  // Jadikan popup bagian dari riwayat agar gestur Back cukup menutup popup.
+  if (!history.state?.storyModalOpen) {
+    history.pushState(
+      {
+        ...(history.state || {}),
+        [APP_HISTORY_KEY]: "libraryPage",
+        storyModalOpen: true
+      },
+      "",
+      location.href
+    );
+  }
 }
 
-function closeModal() {
+function closeModal(fromHistory = false) {
+  if (!fromHistory && history.state?.storyModalOpen) {
+    history.back();
+    return;
+  }
+
+  // Saat berpindah ke halaman baca, bersihkan entri popup agar tombol Back
+  // dari reader langsung kembali ke perpustakaan (tanpa langkah kosong).
+  if (fromHistory && history.state?.storyModalOpen) {
+    const cleanState = { ...(history.state || {}) };
+    delete cleanState.storyModalOpen;
+    history.replaceState(cleanState, "", location.href);
+  }
+
   $("storyModal").classList.remove("open");
   $("storyModal").setAttribute("aria-hidden", "true");
 }
@@ -19996,7 +20067,7 @@ $("storyModal").addEventListener("click", e => {
 
 // MULAI MEMBACA DARI AWAL
 $("readNowBtn").addEventListener("click", () => {
-  closeModal();
+  closeModal(true);
 
   if (!selectedStory) return;
 
@@ -20022,7 +20093,7 @@ $("continueReadingBtn").addEventListener("click", () => {
     )
   );
 
-  closeModal();
+  closeModal(true);
   showScreen("readerPage");
 
   $("frontCover").classList.add("hidden");
@@ -21032,7 +21103,7 @@ if (story.introVideo) {
           src="${escapeHTML(story.introVideo)}"
           controls
           playsinline
-          preload="none"
+          preload="metadata"
         ></video>
 
         <button
@@ -21178,8 +21249,6 @@ addPage(
           class="back-cover-image"
           src="${escapeHTML(story.cover)}"
           alt="Sampul belakang ${escapeHTML(story.title)}"
-          loading="lazy"
-          decoding="async"
         >
       </div>
     </div>
